@@ -578,3 +578,187 @@ function packCity(city, firstDayCap){
     order[i].night.push(s);
   }
   return days.
+filter(d=>d.items.length||d.night.length);
+}
+function buildRoute(){
+  const cities = $('order') && $('order').value==='bs' ? ['busan','seoul'] : ['seoul','busan'];
+  const route = [];
+  const used = cities.filter(c=>SPOTS.some(s=>s.city===c && selected.has(s.id)));
+  used.forEach((c,idx)=>{
+    const days = packCity(c, idx===0 ? 0 : 1);
+    days.forEach((d,j)=>{
+      if (j===0) d.head = idx===0 ? `✈️ 抵达${CITY[c]}，入住酒店休息` : `🚄 KTX ${CITY[used[idx-1]]} → ${CITY[c]}（约 2.5 小时）`;
+      route.push(d);
+    });
+  });
+  if (route.length) route.push({city:used[used.length-1], items:[], night:[], head:`🧳 ${CITY[used[used.length-1]]}睡到自然醒 + 免税店提货 → 返程`, last:true});
+  return route;
+}
+function fmtDate(base, n){
+  const d = new Date(base+'T00:00:00'); d.setDate(d.getDate()+n);
+  return {txt:`${d.getMonth()+1}/${d.getDate()} ${WEEK[d.getDay()]}`, wd:d.getDay()};
+}
+function renderRoute(){
+  const route = buildRoute();
+  const base = $('startDate').value || '2027-02-13';
+  if (!route.length){
+    $('routeSummary').innerHTML = '还没选景点，先去「景点」页自由勾选吧～';
+    $('routeDays').innerHTML=''; return;
+  }
+  const nS = route.filter(d=>d.city==='seoul').length, nB = route.filter(d=>d.city==='busan').length;
+  const end = fmtDate(base, route.length-1).txt;
+  $('routeSummary').innerHTML = `<b>${route.length} 天 ${route.length-1} 晚</b> · ${fmtDate(base,0).txt} → ${end}<div style="font-size:12px;color:var(--muted);margin-top:3px">${nS?`首尔 ${nS} 天`:''}${nS&&nB?' · ':''}${nB?`釜山 ${nB} 天`:''} · 共 ${selected.size} 个点 · ${$('pace').value==='chill'?'轻松慢游（每天 1 白天 + 1 晚间）':'标准节奏'}</div>`;
+  $('routeDays').innerHTML = route.map((d,i)=>{
+    const dt = fmtDate(base,i);
+    const slots = [];
+    const labels = d.items.length===1 ? ['白天（睡到自然醒）'] : ['上午','下午'];
+    d.items.forEach((s,k)=>slots.push([d.trip?'全天':(labels[k]||'下午'), s]));
+    d.night.forEach(s=>slots.push(['傍晚 / 晚上', s]));
+    const warn = [...d.items,...d.night].filter(s=>s.closed && s.closed.includes(dt.wd));
+    const alerts = [...d.items,...d.night].filter(s=>s.alert);
+    return `<div class="card">
+      <div class="day-head">
+        <div class="day-title">Day ${i+1} <span class="day-date">· ${dt.txt}</span></div>
+        <span class="city-pill ${d.city==='seoul'?'pill-s':'pill-b'}">${CITY[d.city]}${d.trip?' 近郊':''}</span>
+      </div>
+      ${d.head?`<div class="day-note">${d.head}</div>`:''}
+      ${alerts.map(s=>`<div class="danger">🚨 ${s.name}：${s.alert}</div>`).join('')}
+      ${warn.map(s=>`<div class="warn">⚠️ ${s.name} ${WEEK[dt.wd]}闭馆，建议微调出发日期</div>`).join('')}
+      <div class="tl">
+        ${slots.map(([t,s])=>`<div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-slot">${t}</div>
+          <button data-detail="${s.id}" class="tl-name">${s.emoji} ${s.name}</button>
+          <div class="tl-sub">🕒 ${s.hours}</div>
+          ${s.food?`<div class="tl-sub">🍜 ${s.food}</div>`:''}
+          <div class="tl-links">
+            ${s.bookUrl?`<a href="${s.bookUrl}" target="_blank" rel="noopener">🎫 购票/预约</a>`:''}
+            <a href="${naver(s.ko)}" target="_blank" rel="noopener">🟢 Naver 导航</a>
+            <a href="${gmap(s.ko)}" target="_blank" rel="noopener">Google</a>
+          </div>
+        </div>`).join('')}
+        ${!d.trip && !d.last ? `<div class="tl-slot">☕ 留白时间：随时钻进街边咖啡馆歇脚</div>`:''}
+        ${d.last?`<div class="tl-slot">提前 3 小时到机场：先办退税 → 过安检 → 提线上免税店商品</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderFood(){
+  const cOpts = [['all','全部城市'],['seoul','🏙️ 首尔'],['busan','🌊 釜山']];
+  const tOpts = [['all','全部类型'],['bbq','🥩 烤肉韩牛/炸鸡'],['cafe','☕ 网红咖啡甜品'],['soup','🍲 热汤锅物']];
+  $('foodCityFilter').innerHTML = cOpts.map(([k,v])=>`<button data-fc="${k}" class="chip ${foodCity===k?'chip-on':''}">${v}</button>`).join('');
+  $('foodCatFilter').innerHTML = tOpts.map(([k,v])=>`<button data-ft="${k}" class="chip ${foodCat===k?'chip-on':''}">${v}</button>`).join('');
+  const list = FOODS.filter(f=>(foodCity==='all'||f.city===foodCity)&&(foodCat==='all'||f.cat===foodCat));
+  $('foodList').innerHTML = list.map(f=>`<div class="card">
+    <div class="food-top">
+      <div>
+        <div class="food-name">${f.emoji} ${f.name}</div>
+        <div class="food-meta">${CITY[f.city]} · ${f.area} · ${f.price}</div>
+      </div>
+      <span class="city-pill ${f.city==='seoul'?'pill-s':'pill-b'}">${CITY[f.city]}</span>
+    </div>
+    <div class="food-meta" style="margin-top:6px">🕒 ${f.hours}</div>
+    <div class="food-dish">${f.dish}</div>
+    <div class="tl-links" style="margin-top:8px">
+      <a href="${naver(f.ko)}" target="_blank" rel="noopener">🟢 Naver 导航（${f.ko}）</a>
+      <a href="${gmap(f.ko)}" target="_blank" rel="noopener">Google 地图</a>
+    </div>
+  </div>`).join('');
+}
+
+function renderTools(){
+  const tabs = [['budget','💰 预算估算'],['check','✅ 行前清单'],['hotel','🏨 住宿对比'],['tips','💡 购物/贴士']];
+  $('toolTabs').innerHTML = tabs.map(([k,v])=>`<button data-tool="${k}" class="chip ${activeTool===k?'chip-on':''}">${v}</button>`).join('');
+
+  if (activeTool==='budget'){
+    $('toolBody').innerHTML = `
+      <div class="stat-box" id="budStat"></div>
+      <div class="card" style="margin-top:10px">
+        <div class="grid2">
+          <label><span class="field-lbl">同行人数</span><input data-b="people" type="number" min="1" value="${budget.people}" class="input" /></label>
+          <label><span class="field-lbl">往返机票（¥/人）</span><input data-b="flight" type="number" step="100" value="${budget.flight}" class="input" /></label>
+          <label><span class="field-lbl">酒店每晚（¥/间，平摊）</span><input data-b="hotel" type="number" step="50" value="${budget.hotel}" class="input" /></label>
+          <label><span class="field-lbl">吃喝咖啡（¥/人/天）</span><input data-b="food" type="number" step="50" value="${budget.food}" class="input" /></label>
+          <label><span class="field-lbl">购物潮牌免税（¥/人）</span><input data-b="shop" type="number" step="500" value="${budget.shop}" class="input" /></label>
+          <label><span class="field-lbl">KTX+地铁+门票+签证（¥/人）</span><input data-b="misc" type="number" step="100" value="${budget.misc}" class="input" /></label>
+        </div>
+        <div id="budDetail" style="font-size:12px;color:var(--muted);margin-top:10px"></div>
+      </div>`;
+    updateBudgetUI();
+    return;
+  }
+
+  if (activeTool==='check'){
+    const all = CHECKLIST.flatMap(([,items])=>items);
+    const done = all.filter(([id])=>checked[id]).length;
+    const pct = Math.round(done / all.length * 100);
+    $('toolBody').innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><b>行前准备进度</b><span>${done} / ${all.length}（${pct}%）</span></div>
+        <div class="prog"><div class="prog-in" style="width:${pct}%"></div></div>
+      </div>
+      <div class="list" style="margin-top:10px">
+        ${CHECKLIST.map(([grp,items])=>`<div class="card">
+          <div style="font-weight:700;margin-bottom:4px">${grp}</div>
+          ${items.map(([id,txt])=>`<label class="chk-row">
+            <input type="checkbox" data-chk="${id}" ${checked[id]?'checked':''} />
+            <span class="${checked[id]?'chk-done':''}">${txt}</span>
+          </label>`).join('')}
+        </div>`).join('')}
+      </div>`;
+    return;
+  }
+
+  if (activeTool==='hotel'){
+    $('toolBody').innerHTML = `<div class="list">${HOTELS.map(h=>`<div class="card">
+      <div class="food-top">
+        <div class="food-name">${h.city} · ${h.area}</div>
+        <span class="city-pill ${h.city==='首尔'?'pill-s':'pill-b'}">${h.price}</span>
+      </div>
+      <div style="margin-top:6px">${h.tags.map(t=>`<span class="tag-s">${t}</span>`).join('')}</div>
+      <div class="tip-p" style="color:var(--fg)">👍 ${h.pros}</div>
+      <div class="tip-p">⚠️ ${h.cons}</div>
+    </div>`).join('')}</div>`;
+    return;
+  }
+
+  $('toolBody').innerHTML = `<div class="list">` + [
+    ['🛍️ 潮牌 & 免税店省钱攻略','① 乐天/新罗/现代网上免税店出发前先领金卡+现金积分下单，比线下便宜，直接机场提货不占托运额度。② 汉南洞/圣水洞潮牌与 Olive Young 单笔满 15,000₩ 结账时主动出示护照可即时退税或领退税单。'],
+    ['🚨 2027 年 2 月特别提醒','南山首尔塔观景台计划 2027 年 1–3 月装修改造暂停开放（塔下餐厅照常），已默认替换为乐天 Seoul Sky 看首尔夜景。'],
+    ['🎫 必须提前预约的项目','① 釜山蓝线公园天空胶囊（提前 2 周抢日落）② 昌德宫后苑（提前 6 天 10:00）③ 首尔↔釜山 KTX（letskorail.com）。'],
+    ['🧥 二月天气 & 穿衣','首尔 -6~5°C，釜山 0~9°C。羽绒服+围巾+暖宝宝，室内暖气极足，内搭别穿太厚方便脱。'],
+    ['🗺️ 导航 & 网红店排号','韩国导航用 Naver Map（有中文）；伦敦贝果、烤肉名店用 CatchTable Global 线上排号少排队。']
+  ].map(([h,b])=>`<div class="card"><div class="tip-h">${h}</div><p class="tip-p">${b}</p></div>`).join('') + `</div>`;
+}
+
+function routeText(){
+  const route = buildRoute(), base = $('startDate').value || '2027-02-13';
+  let t = `🇰🇷 韩国 ${route.length} 天行程（${$('pace').value==='chill'?'轻松慢游':'标准'}）\n`;
+  route.forEach((d,i)=>{
+    t += `\nDay ${i+1}（${fmtDate(base,i).txt}）${CITY[d.city]}\n`;
+    if (d.head) t += `  ${d.head}\n`;
+    d.items.forEach(s=>t+=`  · ${s.name}（${s.hours}）\n`);
+    d.night.forEach(s=>t+=`  🌙 ${s.name}（${s.hours}）\n`);
+  });
+  return t;
+}
+
+document.addEventListener('click', e=>{
+  const t = e.target.closest('button,[data-f],[data-fc],[data-ft],[data-tool]'); if (!t) return;
+  if (t.dataset.f){ filter=t.dataset.f; renderSpots(); return; }
+  if (t.dataset.fc){ foodCity=t.dataset.fc; renderFood(); return; }
+  if (t.dataset.ft){ foodCat=t.dataset.ft; renderFood(); return; }
+  if (t.dataset.tool){ activeTool=t.dataset.tool; renderTools(); return; }
+  if (t.dataset.toggle){
+    const id=t.dataset.toggle;
+    selected.has(id)?selected.delete(id):selected.add(id); saveSel();
+    toast(selected.has(id)?'已加入行程 ✓':'已移除');
+    if (t.dataset.close) closeSheet();
+    renderSpots(); renderRoute(); if (activeTool==='budget') updateBudgetUI(); return;
+  }
+  if (t.dataset.detail){ openDetail(t.dataset.detail); return; }
+  if (t.dataset.tab){ switchTab(t.dataset.tab); return; }
+});
+document.addEventListener('change', e=>{
+  if (e.target.dataset.chk){ checked[
