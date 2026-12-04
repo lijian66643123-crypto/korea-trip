@@ -762,3 +762,42 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('change', e=>{
   if (e.target.dataset.chk){ checked[
+e.target.dataset.chk]=e.target.checked; saveChk(); renderTools(); }
+});
+function updateBudgetUI(){
+  const stat = $('budStat'), det = $('budDetail');
+  if (!stat || !det) return;
+  const days = Math.max(buildRoute().length, 1), nights = Math.max(days - 1, 1);
+  const p = Math.max(1, Number(budget.people)||1);
+  const hotelPer = Math.round((Number(budget.hotel)||0) * nights / p);
+  const foodPer = Math.round((Number(budget.food)||0) * days);
+  const per = Math.round((Number(budget.flight)||0) + hotelPer + foodPer + (Number(budget.shop)||0) + (Number(budget.misc)||0));
+  const total = per * p, krw = Math.round(per * 195);
+  stat.innerHTML = `<div style="font-size:12px;opacity:.85">按当前路线（${days} 天 ${nights} 晚 · ${p} 人同行）估算</div><div class="stat-big">人均 ¥${per.toLocaleString()}</div><div style="font-size:12px;opacity:.9;margin-top:4px">${p} 人总计 ¥${total.toLocaleString()} · 约合 ${krw.toLocaleString()}₩ / 人（按 1¥≈195₩ 估）</div>`;
+  det.textContent = `明细（人均）：机票 ¥${budget.flight} · 住宿 ¥${hotelPer} · 吃喝 ¥${foodPer} · 购物 ¥${budget.shop} · 交通门票 ¥${budget.misc}`;
+}
+document.addEventListener('input', e=>{
+  if (e.target.dataset.b){ budget[e.target.dataset.b]=Number(e.target.value)||0; saveBud(); updateBudgetUI(); }
+});
+$('sheetMask').onclick = closeSheet;
+$('btnRec').onclick = ()=>{ selected=new Set(RECOMMEND); saveSel(); renderSpots(); renderRoute(); toast('已套用慢游+潮牌推荐组合'); };
+$('btnClear').onclick = ()=>{ selected.clear(); saveSel(); renderSpots(); renderRoute(); };
+$('startDate').onchange = renderRoute;
+$('order').onchange = ()=>{ renderRoute(); renderSpots(); };
+$('pace').onchange = ()=>{ renderRoute(); renderSpots(); if(activeTool==='budget') updateBudgetUI(); };
+$('btnCopy').onclick = ()=>copyText(routeText(),'文字行程已复制，可直接发微信');
+$('btnShare').onclick = ()=>copyText(shareUrl(),'当前路线链接已复制，朋友点开即见同样行程');
+
+function switchTab(name){
+  ['spots','route','food','tools'].forEach(n=>$('tab-'+n).classList.toggle('hidden', n!==name));
+  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.toggle('tab-on', b.dataset.tab===name));
+  if (name==='route') renderRoute();
+  if (name==='food') renderFood();
+  if (name==='tools') renderTools();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+loadState(); renderSpots(); renderRoute(); renderFood(); renderTools();
+if (location.hash.includes('s=')) switchTab('route');
+</script>
+</body>
+</html>
