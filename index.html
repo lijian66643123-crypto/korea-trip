@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>二月韩国游 · 首尔 + 釜山路线</title>
+<title>二月韩国游 · 首尔 + 釜山定制攻略</title>
 <style>
   :root{
     --bg:#f5f6fa;--card:#ffffff;--fg:#18181b;--muted:#6b7280;--border:#e5e7eb;
-    --primary:#4f46e5;--primary-fg:#ffffff;--link:#2563eb;--warn:#d97706;--warn-bg:#fef3c7;
+    --primary:#4f46e5;--primary-fg:#ffffff;--link:#2563eb;--warn:#b45309;--warn-bg:#fef3c7;
+    --danger:#b91c1c;--danger-bg:#fee2e2;--ok:#047857;--ok-bg:#d1fae5;
     --c1:#4f46e5;--c2:#0891b2;--shadow:0 2px 10px rgba(15,23,42,.05);
   }
   @media (prefers-color-scheme:dark){
     :root{
       --bg:#0f1117;--card:#181b24;--fg:#f3f4f6;--muted:#9ca3af;--border:#2a2f3d;
       --primary:#6366f1;--primary-fg:#ffffff;--link:#60a5fa;--warn:#fbbf24;--warn-bg:#3b2f13;
+      --danger:#fca5a5;--danger-bg:#451a1a;--ok:#6ee7b7;--ok-bg:#064e3b;
       --c1:#6366f1;--c2:#06b6d4;--shadow:0 2px 10px rgba(0,0,0,.3);
     }
   }
@@ -22,7 +24,7 @@
   button,input,select{font:inherit;color:inherit}
   button{background:none;border:0;cursor:pointer;padding:0}
   a{color:var(--link);text-decoration:none}
-  .wrap{max-width:640px;margin:0 auto;padding-bottom:88px}
+  .wrap{max-width:640px;margin:0 auto;padding-bottom:90px}
   .hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#db2777 100%);color:#fff;padding:24px 20px 20px;border-radius:0 0 24px 24px}
   .hero-sub{font-size:12px;opacity:.85}
   .hero h1{margin:4px 0 0;font-size:22px;font-weight:700}
@@ -35,8 +37,8 @@
   .chips::-webkit-scrollbar{display:none}
   .chip{padding:6px 13px;border-radius:999px;font-size:12px;border:1px solid var(--border);background:var(--card)}
   .chip-on{background:var(--primary)!important;color:var(--primary-fg)!important;border-color:var(--primary)!important}
-  .bar{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:10px 0 6px}
-  .bar-actions{display:flex;gap:14px}
+  .bar{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:10px 0 6px;gap:8px}
+  .bar-actions{display:flex;gap:14px;shrink:0}
   .link-btn{color:var(--link);font-size:12px}
   .grp-title{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 8px}
   .list{display:flex;flex-direction:column;gap:8px}
@@ -48,14 +50,17 @@
   .spot-info{min-width:0;flex:1}
   .spot-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .spot-meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .spot-hrs{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
   .add-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);font-size:17px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .field-lbl{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
   .input{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:14px}
   .btn-row{display:flex;gap:8px;margin-top:12px}
-  .btn{border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;text-align:center}
+  .btn{border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;text-align:center;display:inline-block}
   .btn-primary{background:var(--primary);color:var(--primary-fg);flex:1}
-  .btn-ghost{border:1px solid var(--border);background:var(--card)}
+  .btn-ghost{border:1px solid var(--border);background:var(--card);color:var(--fg)}
+  .btn-ticket{background:var(--ok-bg);color:var(--ok);font-weight:600;width:100%;margin-top:10px}
   .day-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .day-title{font-weight:700;font-size:15px}
   .day-date{font-weight:400;color:var(--muted);font-size:13px}
@@ -63,22 +68,38 @@
   .pill-s{background:var(--c1)}.pill-b{background:var(--c2)}
   .day-note{font-size:13px;color:var(--muted);margin-top:8px}
   .warn{font-size:12px;color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:6px 10px;margin-top:8px}
+  .danger{font-size:12px;color:var(--danger);background:var(--danger-bg);border-radius:10px;padding:6px 10px;margin-top:8px}
   .tl{margin:12px 0 0 6px;padding-left:16px;border-left:2px solid var(--border);display:flex;flex-direction:column;gap:12px}
   .tl-item{position:relative}
   .tl-dot{width:10px;height:10px;border-radius:999px;background:var(--primary);position:absolute;left:-22px;top:6px}
   .tl-slot{font-size:12px;color:var(--muted)}
   .tl-name{font-weight:600;text-align:left;display:block;margin-top:1px}
-  .tl-links{display:flex;gap:12px;font-size:12px;margin-top:3px;color:var(--muted)}
+  .tl-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .tl-links{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:4px;color:var(--muted)}
+  .food-box{background:var(--bg);border-radius:12px;padding:10px;margin-top:10px;font-size:13px}
+  .food-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .food-name{font-weight:700;font-size:15px}
+  .food-meta{font-size:12px;color:var(--muted);margin-top:3px}
+  .food-dish{font-size:13px;margin-top:6px}
+  .stat-box{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:16px;padding:14px}
+  .stat-big{font-size:24px;font-weight:800;margin-top:2px}
+  .prog{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:8px}
+  .prog-in{height:100%;background:var(--primary);transition:width .2s}
+  .chk-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+  .chk-row:last-child{border-bottom:0}
+  .chk-row input{width:18px;height:18px;accent-color:var(--primary);flex-shrink:0}
+  .chk-done{text-decoration:line-through;color:var(--muted)}
+  .tag-s{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--bg);color:var(--muted);margin-right:4px}
   .tip-h{font-weight:600;font-size:15px}
   .tip-p{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.6}
   .nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
-  .nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+  .nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
   .tabbtn{padding:10px 4px;font-size:12px;color:var(--muted)}
   .tabbtn .ti{font-size:18px;line-height:1.2}
   .tab-on{color:var(--primary);font-weight:600}
   .sheet{position:fixed;inset:0;z-index:40}
   .mask{position:absolute;inset:0;background:rgba(0,0,0,.5)}
-  .sheet-body{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow-y:auto}
+  .sheet-body{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));max-height:84vh;overflow-y:auto}
   .handle{width:40px;height:4px;border-radius:99px;background:var(--border);margin:0 auto 14px}
   .info-box{background:var(--bg);border-radius:12px;padding:10px}
   .info-k{font-size:12px;color:var(--muted)}
@@ -90,9 +111,9 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="hero-sub">2027 年 2 月中旬 · 冬季版</div>
+    <div class="hero-sub">2027 年 2 月中旬 · 慢游吃喝 + 潮牌购物定制版</div>
     <h1>🇰🇷 韩国游 · 首尔 + 釜山</h1>
-    <p>① 在「景点」勾选想去的地方 → ② 点底部「路线」自动排成完整行程</p>
+    <p>冬季营业时间 · 售票链接 · 美食地图 · 住宿/预算/清单</p>
     <div class="badges">
       <span class="badge">🌡️ 首尔 -6~5°C</span>
       <span class="badge">🌡️ 釜山 0~9°C</span>
@@ -103,9 +124,9 @@
   <section id="tab-spots" class="sec">
     <div class="chips" id="cityFilter"></div>
     <div class="bar">
-      <span>点卡片看详情，点 ＋ 加入行程</span>
+      <span>点卡片看营业时间、购票与附近美食</span>
       <div class="bar-actions">
-        <button id="btnRec" class="link-btn">推荐组合</button>
+        <button id="btnRec" class="link-btn">慢游推荐</button>
         <button id="btnClear" class="link-btn">清空</button>
       </div>
     </div>
@@ -114,16 +135,23 @@
 
   <section id="tab-route" class="sec hidden">
     <div class="card">
-      <div class="grid2">
+      <div class="grid3">
         <label>
           <span class="field-lbl">出发日期</span>
-          <input id="startDate" type="date" value="2027-02-13" class="input" />
+          <input id="startDate" type="date" value="2027-02-13" class="input" style="font-size:12px;padding:8px 6px" />
         </label>
         <label>
           <span class="field-lbl">城市顺序</span>
-          <select id="order" class="input">
-            <option value="sb">首尔 → 釜山</option>
-            <option value="bs">釜山 → 首尔</option>
+          <select id="order" class="input" style="font-size:12px;padding:8px 6px">
+            <option value="sb">首尔→釜山</option>
+            <option value="bs">釜山→首尔</option>
+          </select>
+        </label>
+        <label>
+          <span class="field-lbl">游玩节奏</span>
+          <select id="pace" class="input" style="font-size:12px;padding:8px 6px">
+            <option value="chill">轻松不赶</option>
+            <option value="std">标准节奏</option>
           </select>
         </label>
       </div>
@@ -136,7 +164,16 @@
     <div id="routeDays" class="list" style="margin-top:12px"></div>
   </section>
 
-  <section id="tab-tips" class="sec list hidden"></section>
+  <section id="tab-food" class="sec hidden">
+    <div class="chips" id="foodCityFilter"></div>
+    <div class="chips" id="foodCatFilter" style="margin-top:6px"></div>
+    <div id="foodList" class="list" style="margin-top:10px"></div>
+  </section>
+
+  <section id="tab-tools" class="sec hidden">
+    <div class="chips" id="toolTabs"></div>
+    <div id="toolBody" style="margin-top:12px"></div>
+  </section>
 </div>
 
 <div id="sheet" class="sheet hidden">
@@ -149,97 +186,289 @@
   <div class="nav-in">
     <button data-tab="spots" class="tabbtn tab-on"><div class="ti">📍</div>景点</button>
     <button data-tab="route" class="tabbtn"><div class="ti">🗺️</div>路线 <span id="navBadge"></span></button>
-    <button data-tab="tips" class="tabbtn"><div class="ti">💡</div>贴士</button>
+    <button data-tab="food" class="tabbtn"><div class="ti">🍜</div>美食</button>
+    <button data-tab="tools" class="tabbtn"><div class="ti">🧰</div>工具</button>
   </div>
 </nav>
 
 <script>
 const SPOTS = [
-  {id:'gbg',city:'seoul',name:'景福宫 · 光化门',ko:'경복궁',emoji:'🏯',tag:'宫殿',cost:1,ord:10,time:'2-3 小时',ticket:'3,000₩（穿韩服免费）',closed:[2],
-   tip:'朝鲜王朝正宫。10:00 / 14:00 光化门有守门将换岗仪式。冬天雪后的景福宫很出片，穿韩服记得在里面加保暖衣。周二闭馆。'},
-  {id:'bc',city:'seoul',name:'北村韩屋村',ko:'북촌한옥마을',emoji:'🏘️',tag:'街区',cost:1,ord:11,time:'1-2 小时',ticket:'免费',
-   tip:'景福宫与昌德宫之间的传统韩屋区，有居民居住请保持安静；17:00 后限制游客进入。'},
-  {id:'cdg',city:'seoul',name:'昌德宫 · 秘苑',ko:'창덕궁',emoji:'🌲',tag:'世界遗产',cost:1,ord:12,time:'2 小时',ticket:'3,000₩ + 后苑 5,000₩',closed:[1],
-   tip:'联合国世界遗产，后苑需预约导览（官网或现场）。周一闭馆。'},
-  {id:'isd',city:'seoul',name:'仁寺洞 · 益善洞',ko:'익선동 한옥거리',emoji:'🍵',tag:'文艺',cost:1,ord:13,time:'1-2 小时',ticket:'免费',
-   tip:'传统茶馆、工艺品街 + 韩屋咖啡馆。益善洞小巷适合下午茶。'},
-  {id:'gjm',city:'seoul',name:'广藏市场',ko:'광장시장',emoji:'🥢',tag:'美食',cost:1,night:true,ord:14,time:'1-1.5 小时',ticket:'人均 1-2 万₩',
-   tip:'百年传统市场：绿豆煎饼、麻药紫菜包饭、生拌牛肉。冬天吃热乎的鱼糕汤最舒服。'},
-  {id:'ddp',city:'seoul',name:'东大门 DDP',ko:'동대문디자인플라자',emoji:'🛸',tag:'夜景',cost:1,night:true,ord:15,time:'1-2 小时',ticket:'免费（展览另计）',
-   tip:'扎哈·哈迪德设计的银色建筑，晚上灯光秀；周边有通宵批发服装商场。'},
-  {id:'cgc',city:'seoul',name:'清溪川',ko:'청계천',emoji:'🌊',tag:'散步',cost:1,night:true,ord:16,time:'1 小时',ticket:'免费',
-   tip:'市中心的溪流步道，晚上有灯光，可从光化门一路走到东大门方向。'},
-  {id:'md',city:'seoul',name:'明洞',ko:'명동',emoji:'🛍️',tag:'购物',cost:1,night:true,ord:20,time:'2-3 小时',ticket:'—',
-   tip:'美妆购物 + 街头小吃。傍晚小吃摊最多，可以顺便去明洞圣堂。'},
-  {id:'nst',city:'seoul',name:'南山首尔塔',ko:'N서울타워',emoji:'🗼',tag:'夜景',cost:1,night:true,ord:21,time:'2 小时',ticket:'缆车往返约 15,000₩ / 观景台约 26,000₩',
-   tip:'首尔夜景第一名。从明洞走到缆车站约 10 分钟；山顶风大，记得戴帽子。'},
-  {id:'ss',city:'seoul',name:'圣水洞',ko:'성수동 카페거리',emoji:'☕',tag:'潮流',cost:1,ord:30,time:'2-3 小时',ticket:'—',
-   tip:'「首尔布鲁克林」：工厂改造咖啡馆、快闪店、Dior 圣水。适合拍照和逛买手店。'},
-  {id:'lwt',city:'seoul',name:'乐天世界塔 · 乐天世界',ko:'롯데월드타워',emoji:'🎢',tag:'乐园',cost:2,ord:40,time:'一整天',ticket:'乐天世界约 62,000₩ / Seoul Sky 约 31,000₩',
-   tip:'室内乐园冬天不怕冷；123 层观景台看全首尔。旁边是石村湖。'},
-  {id:'coex',city:'seoul',name:'COEX · 星空图书馆',ko:'별마당도서관',emoji:'📚',tag:'网红',cost:1,ord:41,time:'1-2 小时',ticket:'免费',
-   tip:'超大书墙图书馆 + COEX 商场 + 奉恩寺，下雪天的室内好去处。'},
-  {id:'hd',city:'seoul',name:'弘大',ko:'홍대',emoji:'🎸',tag:'夜生活',cost:1,night:true,ord:50,time:'2-3 小时',ticket:'—',
-   tip:'年轻人聚集地：街头表演、韩式烤肉、娃娃机、Live house。延南洞京义线林荫路就在旁边。'},
-  {id:'hr',city:'seoul',name:'汝矣岛汉江公园',ko:'여의도한강공원',emoji:'🍜',tag:'体验',cost:1,ord:51,time:'1-2 小时',ticket:'—',
-   tip:'体验在汉江边便利店煮拉面；冬天风大，可以去旁边的 The Hyundai 首尔商场取暖。'},
-  {id:'nami',city:'seoul',trip:true,name:'南怡岛 + 小法国村',ko:'남이섬',emoji:'🌨️',tag:'一日游',cost:2,ord:60,time:'一整天',ticket:'南怡岛约 16,000₩（含船票）',
-   tip:'《冬季恋歌》拍摄地，二月有雪的话最美。可报团（含小法国、晨静树木园）或坐 ITX 到加平。'},
-  {id:'ski',city:'seoul',trip:true,name:'滑雪场（维瓦尔第 / 伊利希安江村）',ko:'비발디파크 스키월드',emoji:'⛷️',tag:'一日游',cost:2,ord:61,time:'一整天',ticket:'滑雪一日团约 8-12 万₩（含接送/装备/教练）',
-   tip:'二月是雪季尾声但依旧可以滑！零基础建议报含教练的一日团，首尔市区有接送。'},
-  {id:'dmz',city:'seoul',trip:true,name:'DMZ 非军事区',ko:'DMZ 임진각',emoji:'🪖',tag:'一日游',cost:2,ord:62,time:'半天-一天',ticket:'跟团约 6-9 万₩',closed:[1],
-   tip:'必须跟团且需携带护照；第三地道、都罗展望台。周一多数项目不开放。'},
-  {id:'sw',city:'seoul',trip:true,name:'水原华城',ko:'수원화성',emoji:'🏰',tag:'世界遗产',cost:2,ord:63,time:'半天-一天',ticket:'1,000₩',
-   tip:'世界遗产城墙，地铁 1 号线可达。顺便去行宫洞的咖啡馆和水原王排骨。'},
-  {id:'hu',city:'busan',name:'海云台 + 蓝线公园天空胶囊',ko:'해운대블루라인파크',emoji:'🚃',tag:'必玩',cost:1,ord:10,time:'半天',ticket:'天空胶囊 2 人约 35,000₩ 起',
-   tip:'彩色小胶囊车沿海慢行到青沙浦，非常出片；需提前在官网预约时段。尾浦还有海边列车。'},
-  {id:'ygs',city:'busan',name:'海东龙宫寺',ko:'해동용궁사',emoji:'⛩️',tag:'寺庙',cost:1,ord:11,time:'1.5 小时',ticket:'免费',
-   tip:'韩国少见的海边寺庙，日出时最美。可以和海云台/机张安排在同一天。'},
-  {id:'spa',city:'busan',name:'新世界 Spa Land',ko:'스파랜드 센텀시티',emoji:'♨️',tag:'放松',cost:1,ord:12,time:'2-4 小时',ticket:'约 22,000₩ 起',
-   tip:'世界最大百货店里的汗蒸幕温泉，冬天必去！逛完新世界百货 Centum City 再泡。'},
-  {id:'gal',city:'busan',name:'广安里 · 广安大桥夜景',ko:'광안리해수욕장',emoji:'🌉',tag:'夜景',cost:1,night:true,ord:13,time:'1-2 小时',ticket:'免费',
-   tip:'广安大桥晚上有灯光秀，海边一排咖啡馆和生鱼片店；周六晚有无人机灯光秀（以官方公告为准）。'},
-  {id:'gc',city:'busan',name:'甘川洞文化村',ko:'감천문화마을',emoji:'🎨',tag:'拍照',cost:1,ord:20,time:'2 小时',ticket:'免费（地图 2,000₩ 可盖章）',
-   tip:'「韩国的马丘比丘」彩色房子；和小王子雕像合影要排队，建议上午早点去。'},
-  {id:'hny',city:'busan',name:'白浅滩文化村',ko:'흰여울문화마을',emoji:'🌅',tag:'海景',cost:1,ord:21,time:'1.5 小时',ticket:'免费',
-   tip:'悬崖上的白色小村，面朝大海，《辩护人》拍摄地。日落时分最美。'},
-  {id:'tjd',city:'busan',name:'太宗台',ko:'태종대',emoji:'🪨',tag:'自然',cost:1,ord:22,time:'2 小时',ticket:'免费（观光小火车约 4,000₩）',
-   tip:'影岛最南端的悬崖海岸和灯塔，坐 Danubi 小火车环游。'},
-  {id:'jg',city:'busan',name:'札嘎其市场 · 南浦洞 · BIFF 广场',ko:'자갈치시장',emoji:'🦀',tag:'美食',cost:1,night:true,ord:23,time:'2-3 小时',ticket:'海鲜按重量计',
-   tip:'韩国最大海鲜市场，楼下挑海鲜楼上加工；BIFF 广场吃黑糖饼，国际市场逛街。'},
-  {id:'sm',city:'busan',name:'釜山塔 · 龙头山公园',ko:'부산타워',emoji:'🗼',tag:'夜景',cost:1,night:true,ord:24,time:'1 小时',ticket:'约 12,000₩',
-   tip:'在南浦洞旁边，看釜山港夜景。'}
+  {id:'gbg',city:'seoul',name:'景福宫 · 光化门',ko:'경복궁',emoji:'🏯',tag:'宫殿',cost:1,ord:10,time:'2-3 小时',
+   hours:'2月冬季 09:00–17:00（16:00 停止入场）｜周二闭馆',
+   ticket:'3,000₩（穿韩服免费，现场购票）',
+   bookLabel:'官网参观指南',bookUrl:'https://royal.khs.go.kr/ENG/contents/E702000000.do',closed:[2],
+   food:'土俗村参鸡汤（步行 8 分钟，热乎补身）',
+   tip:'朝鲜王朝正宫，10:00 / 14:00 有守门将换岗仪式（大雪或极寒可能取消）。冬天雪后最出片，穿韩服里面记得套保暖内衣。'},
+  {id:'bc',city:'seoul',name:'北村韩屋村 · 三清洞',ko:'북촌한옥마을',emoji:'🏘️',tag:'街区',cost:1,ord:11,time:'1.5-2 小时',
+   hours:'游客开放 10:00–17:00（17:00 后限制游客进入）',
+   ticket:'免费',
+   food:'伦敦贝果博物馆安国店、Onion 安国韩屋面包、三清洞咖啡街',
+   tip:'景福宫与昌德宫之间的韩屋区，顺路逛三清洞精品小店和韩屋咖啡馆，非常适合慢逛拍照。'},
+  {id:'cdg',city:'seoul',name:'昌德宫 · 秘苑',ko:'창덕궁',emoji:'🌲',tag:'世界遗产',cost:1,ord:12,time:'2 小时',
+   hours:'2月冬季 09:00–17:30（16:30 停入）；后苑 10:00–16:00｜周一闭馆',
+   ticket:'正殿 3,000₩ + 后苑 5,000₩（提前 6 天 10:00 放票）',
+   bookLabel:'后苑官方预约购票',bookUrl:'https://ticket.uforus.co.kr/web/join2?shopEncode=&lang=en',closed:[1],
+   food:'安国站 Onion 雪山面包、Dotori Garden 橡子甜品',
+   tip:'世界遗产，后苑必须跟导览入场；官网提前 6 天韩国时间 10:00 放票，另购正殿票。'},
+  {id:'isd',city:'seoul',name:'仁寺洞 · 益善洞',ko:'익선동 한옥거리',emoji:'🍵',tag:'咖啡文艺',cost:1,ord:13,time:'1.5-2 小时',
+   hours:'街区全天；韩屋咖啡/小店多为 10:30–21:00',
+   ticket:'免费',
+   food:'小夏盐田盐面包、清水堂韩屋咖啡、昌华堂煎饺',
+   tip:'益善洞小巷全是韩屋改造的甜品咖啡店，冬天逛冷了钻进暖气十足的韩屋喝杯拿铁很惬意。'},
+  {id:'gjm',city:'seoul',name:'广藏市场',ko:'광장시장',emoji:'🥢',tag:'美食',cost:1,night:true,ord:14,time:'1-1.5 小时',
+   hours:'一般摊位 09:00–18:00；小吃区 09:00–22:00（部分周日休）',
+   ticket:'免费入场，小吃人均 1-2 万₩（备现金）',
+   food:'顺熙家绿豆煎饼、富村生拌牛肉（米其林）、热鱼糕汤',
+   tip:'百年传统市场，冬天吃热绿豆饼配鱼糕汤最有烟火气。'},
+  {id:'ddp',city:'seoul',name:'东大门 DDP · 夜间购物',ko:'동대문디자인플라자',emoji:'🛸',tag:'夜景购物',cost:1,night:true,ord:15,time:'1.5-2 小时',
+   hours:'广场 24 小时；展馆 10:00–20:00；周边批发行多开至凌晨',
+   ticket:'外观免费（特展另购票）',
+   bookLabel:'DDP 官网展览',bookUrl:'https://ddp.or.kr/?menuno=228',
+   food:'陈玉华老奶奶元祖一只鸡（步行 10 分钟，冬日封神热锅）',
+   tip:'扎哈设计的银色流线建筑，顺路吃东大门一只鸡、逛 nyunyu 配饰店和现代奥特莱斯。'},
+  {id:'cgc',city:'seoul',name:'清溪川',ko:'청계천',emoji:'🌊',tag:'散步',cost:1,night:true,ord:16,time:'1 小时',
+   hours:'24 小时开放（傍晚亮灯最美）',
+   ticket:'免费',
+   food:'乙支路 3 街烤肉/烤肠小巷',
+   tip:'市中心溪流步道，可从光化门散步至广藏市场方向。'},
+  {id:'md',city:'seoul',name:'明洞 · 乐天免税店 · Olive Young',ko:'명동',emoji:'🛍️',tag:'购物必去',shop:true,cost:1,night:true,ord:20,time:'2-3 小时',
+   hours:'商铺/Olive Young 旗舰店 10:00–22:30；乐天免税店 09:30–20:00；小吃摊 16:00–22:30',
+   ticket:'免费（免税店/单笔满 15,000₩ 带护照即时退税）',
+   bookLabel:'乐天网上免税店（提前下单机场提货）',bookUrl:'https://chn.lottedfs.com/',
+   food:'明洞饺子（米其林刀削面+蒸饺）、王妃家烤肉、街边热红豆饼',
+   tip:'美妆护肤一站买齐：Olive Young 明洞旗舰店货最全；乐天/新世界免税店提前在 App/网上领券下单更省，直接机场提货不占行李。'},
+  {id:'hnd',city:'seoul',name:'汉南洞 · 潮牌买手店街',ko:'한남동 카페거리',emoji:'🧥',tag:'潮牌购物',shop:true,cost:1,ord:25,time:'2-3 小时',
+   hours:'买手店/潮牌/咖啡馆多为 11:00–20:00（部分周一休）',
+   ticket:'免费（多数品牌店支持护照退税）',
+   food:'Camel Coffee 汉南店、Anthracite 咖啡、汉南洞韩牛烤肉',
+   tip:'首尔最火的轻奢与韩国设计师品牌集中地：Mardi Mercredi、emis、Marithe、Rockfish、Grove、Nonfiction 香水全在这里，边喝咖啡边逛超舒服。'},
+  {id:'ss',city:'seoul',name:'圣水洞 · 快闪 & 买手店',ko:'성수동 카페거리',emoji:'☕',tag:'潮牌咖啡',shop:true,cost:1,ord:30,time:'2.5-3 小时',
+   hours:'潮牌/快闪店/咖啡馆 11:00–20:00（部分周一休）',
+   ticket:'免费',
+   food:'圣水土豆排骨汤（24h 营业）、自然岛盐面包、Cafe Onion 圣水店、大林仓库',
+   tip:'「首尔布鲁克林」：Tamburins、Dior 圣水、Matin Kim、Musinsa Standard、各类限定快闪店 + 工业风咖啡馆，潮牌购物和拍照天花板。'},
+  {id:'nst',city:'seoul',name:'南山首尔塔',ko:'N서울타워',emoji:'🗼',tag:'夜景',cost:1,night:true,ord:21,time:'1.5-2 小时',
+   hours:'缆车 10:00–23:00｜⚠️ 观景台 2027 年 1–3 月装修改造暂停开放',
+   ticket:'缆车往返约 15,000₩；观景台 2月预计暂停',
+   bookLabel:'官网公告确认',bookUrl:'https://www.seoultower.co.kr/en/',
+   alert:'2027 年 1–3 月观景台装修改造关闭（塔下餐厅照常），看夜景建议改去乐天 Seoul Sky！',
+   food:'南山炸猪排一条街',
+   tip:'2027 年 2 月观景台大概率还在改造，如只要看免费山顶夜景仍可坐缆车上去，出发前点官网确认。'},
+  {id:'lwt',city:'seoul',name:'乐天世界塔 Seoul Sky · 乐天购物城',ko:'롯데월드타워',emoji:'🌇',tag:'夜景购物',shop:true,cost:1,ord:40,time:'半天-一天',
+   hours:'Seoul Sky 10:30–22:00（周五六至 23:00）；购物城 10:30–22:00；乐园 10:00–21:00',
+   ticket:'Seoul Sky 31,000₩ / 乐天世界乐园 62,000₩（线上常有折）',
+   bookLabel:'Seoul Sky 官方购票',bookUrl:'https://seoulsky.lotteworld.com/price/info/ticket',
+   food:'乐天购物城 B1 美食街、松理团路网红餐厅/咖啡馆',
+   tip:'全室内超暖和！2027 年 2 月南山塔改造期间，123 层 Seoul Sky 是首尔最高夜景替代地；楼下有乐天世界免税店与超大商场。'},
+  {id:'coex',city:'seoul',name:'COEX · 星空图书馆',ko:'별마당도서관',emoji:'📚',tag:'室内网红',shop:true,cost:1,ord:41,time:'1.5-2 小时',
+   hours:'星空图书馆 10:30–22:00；COEX 商场 10:30–22:00',
+   ticket:'免费（COEX 水族馆约 33,000₩）',
+   bookLabel:'COEX 水族馆购票',bookUrl:'https://www.klook.com/zh-CN/search/result/?query=COEX%20Aquarium',
+   food:'现代百货贸易中心店 B1 美食层、江南韩牛烤肉',
+   tip:'下雪刮大风时的完美室内去处，逛完图书馆可以顺便去现代百货免税店。'},
+  {id:'hd',city:'seoul',name:'弘大 · 延南洞',ko:'홍대',emoji:'🎸',tag:'逛吃夜生活',shop:true,cost:1,night:true,ord:50,time:'2-3 小时',
+   hours:'潮牌/买手店 11:00–22:00；烤肉/酒吧/路演营业至 24:00+',
+   ticket:'免费',
+   food:'小猪存钱罐石头烤肉、延南洞甜品咖啡、桥村炸鸡弘大店',
+   tip:'年轻人潮牌街（ALAND、Gentle Monster、人生四格拍贴机）+ 平价烤肉 + 延南洞超多宝藏咖啡馆。'},
+  {id:'hr',city:'seoul',name:'The Hyundai Seoul · 汝矣岛汉江',ko:'더현대 서울',emoji:'🏬',tag:'网红商场',shop:true,cost:1,ord:51,time:'2-3 小时',
+   hours:'The Hyundai 10:30–20:00（周五-日至 20:30）；汉江公园 24h',
+   ticket:'免费',
+   food:'B1 网红甜品层（Teddy Beurre House 可颂、London Bagel 分店、各类热食）；江边拉面',
+   tip:'首尔最美室内空中花园商场！B2 全是韩国本土爆火潮牌（Thisisneverthat、Depound、Sinoon 等），冬天室内逛街+吃甜品绝佳。'},
+  {id:'nami',city:'seoul',trip:true,name:'南怡岛 + 小法国村',ko:'남이섬',emoji:'🌨️',tag:'一日游',cost:2,ord:60,time:'一整天',
+   hours:'南怡岛 08:00–21:00（渡轮每 10-20 分一班）；小法国村 09:00–18:30',
+   ticket:'南怡岛 19,000₩（含往返船票）；一日团约 5-8 万₩',
+   bookLabel:'南怡岛官网购票',bookUrl:'https://www.namisum.com/51',
+   food:'春川铁板鸡（码头周边老店，加芝士炒饭）',
+   tip:'《冬季恋歌》拍摄地，二月雪景浪漫；如不想赶早班车，也可留在首尔市区慢游。'},
+  {id:'ski',city:'seoul',trip:true,name:'滑雪场（维瓦尔第 / 伊利希安江村）',ko:'비발디파크 스키월드',emoji:'⛷️',tag:'一日游',cost:2,ord:61,time:'一整天',
+   hours:'冬季 08:30–22:30（16:30–18:30 压雪）',
+   ticket:'一日团约 8-12 万₩（含市区接送+雪具+教练）',
+   bookLabel:'Klook 滑雪一日团',bookUrl:'https://www.klook.com/zh-CN/search/result/?query=Vivaldi%20Park%20Ski',
+   food:'雪场热辣牛肉汤/拉面，回市区吃烤肉',
+   tip:'二月中旬仍在雪季，零基础直接报含中文教练和接送的一日团最省心。'},
+  {id:'dmz',city:'seoul',trip:true,name:'DMZ 非军事区',ko:'DMZ 임진각',emoji:'🪖',tag:'一日游',cost:2,ord:62,time:'半天-一天',
+   hours:'跟团约 07:00–15:00｜周一多数关闭',
+   ticket:'跟团 6-9 万₩（须提前订团，带护照原件）',
+   bookLabel:'Klook DMZ 跟团预订',bookUrl:'https://www.klook.com/zh-CN/search/result/?query=DMZ%20Seoul',closed:[1],
+   food:'临津阁豆腐锅、回市区吃大餐',
+   tip:'必须跟正规团且带护照原件，山顶风大注意保暖。'},
+  {id:'sw',city:'seoul',trip:true,name:'水原华城',ko:'수원화성',emoji:'🏰',tag:'世界遗产',cost:2,ord:63,time:'半天-一天',
+   hours:'城墙 24h；华城行宫 09:00–18:00',
+   ticket:'城墙免费；行宫 2,000₩',
+   bookLabel:'水原文化财团官网',bookUrl:'https://www.swcf.or.kr/',
+   food:'佳甫亭水原王排骨、水原炸鸡一条街',
+   tip:'地铁 1 号线直达，行宫洞有很多韩剧取景咖啡馆。'},
+  {id:'hu',city:'busan',name:'海云台 + 蓝线公园天空胶囊',ko:'해운대블루라인파크',emoji:'🚃',tag:'必玩',cost:1,ord:10,time:'半天',
+   hours:'2月冬季 09:30–18:00（末班 18:00，推荐 16:00 日落班）',
+   ticket:'天空胶囊 2 人单程 35,000₩ / 3 人 45,000₩（需提前 2 周抢）',
+   bookLabel:'蓝线公园官网预约',bookUrl:'https://www.bluelinepark.com/eng/booking.do',
+   food:'海云台水边最高猪肉汤饭、古来思鱼糕、青沙浦海景咖啡',
+   tip:'釜山头号必玩！尾浦 → 青沙浦坐彩色空中胶囊看冬日大海，回程坐海边列车，务必提前官网预约。'},
+  {id:'ygs',city:'busan',name:'海东龙宫寺',ko:'해동용궁사',emoji:'⛩️',tag:'海边寺庙',cost:1,ord:11,time:'1.5 小时',
+   hours:'04:30–日落（约 18:00–19:00），全年无休',
+   ticket:'免费',
+   food:'附近海景咖啡馆（Coralani / Waveon）',
+   tip:'建在海边礁石上的寺庙，石阶较多建议穿防滑鞋。'},
+  {id:'spa',city:'busan',name:'新世界百货 · Spa Land 汗蒸',ko:'스파랜드 센텀시티',emoji:'♨️',tag:'温泉购物',shop:true,cost:1,ord:12,time:'3-4 小时',
+   hours:'Spa Land 09:00–22:00（21:00 停入）；百货 10:30–20:00（周末 20:30）',
+   ticket:'Spa Land 4 小时约 23,000₩（线上买常更便宜）',
+   bookLabel:'Klook Spa Land 优惠票',bookUrl:'https://www.klook.com/activity/33180-spa-land-centum-city-ticket-busan/',
+   food:'汗蒸幕米露+烤鸡蛋；新世界百货 B1 美食层 & 甜品',
+   tip:'世界最大百货店 + 顶级天然温泉汗蒸幕！冬天先逛大牌和韩国潮牌（B2 Hyper Ground），逛累了直接去泡温泉蒸桑拿，舒服到不想走。'},
+  {id:'gal',city:'busan',name:'广安里 · 广安大桥夜景',ko:'광안리해수욕장',emoji:'🌉',tag:'夜景咖啡',cost:1,night:true,ord:13,time:'1.5-2 小时',
+   hours:'海滩 24h；每周六晚有无人机灯光秀（冬季多为 19:00 & 21:00）',
+   ticket:'免费',
+   food:'广安里海景烤肉、味赞王盐烤肉、正面看大桥的落地窗咖啡馆',
+   tip:'正面看广安大桥灯光秀，沙滩边一排海景烤肉和咖啡馆，慢游必打卡。'},
+  {id:'smg',city:'busan',name:'西面商圈 · 田浦咖啡街',ko:'전포카페거리',emoji:'🛍️',tag:'逛街咖啡',shop:true,cost:1,ord:18,time:'2-3 小时',
+   hours:'田浦咖啡/买手店 11:00–21:00；乐天百货/免税店 10:30–20:00',
+   ticket:'免费',
+   food:'味赞王盐烤肉西面店、田浦甜品咖啡（Strut Coffee / 舒芙蕾）、西面猪肉汤饭一条街',
+   tip:'釜山最潮的年轻人街区：田浦洞满街设计师咖啡馆和文创买手店，旁边就是釜山乐天百货和免税店。'},
+  {id:'gc',city:'busan',name:'甘川洞文化村',ko:'감천문화마을',emoji:'🎨',tag:'拍照',cost:1,ord:20,time:'2 小时',
+   hours:'09:00–18:00（盖章点约 17:00 关）',
+   ticket:'免费（盖章地图 2,000₩）',
+   food:'村口热鱼糕串、彩色饮品，下山去南浦洞吃猪肉汤饭',
+   tip:'彩色阶梯村，和小王子合影建议上午 10 点前到免排长队。'},
+  {id:'hny',city:'busan',name:'白浅滩文化村',ko:'흰여울문화마을',emoji:'🌅',tag:'海景咖啡',cost:1,ord:21,time:'1.5-2 小时',
+   hours:'村庄全天；悬崖海景咖啡馆多为 10:30–19:30',
+   ticket:'免费',
+   food:'Having Moment 悬崖海景咖啡、Aether 咖啡厅',
+   tip:'比甘川洞更安静惬意，坐在悬崖落地窗咖啡馆里看 17:00 海面日落，慢游绝配。'},
+  {id:'tjd',city:'busan',name:'太宗台',ko:'태종대',emoji:'🪨',tag:'自然',cost:1,ord:22,time:'2 小时',
+   hours:'冬季 05:00–22:00；小火车 09:20–17:30（周一休运）',
+   ticket:'公园免费；Danubi 小火车 4,000₩',
+   bookLabel:'釜山观光公社信息',bookUrl:'https://www.bto.or.kr/',
+   food:'太宗台海鲜面',
+   tip:'影岛最南端悬崖海岸，避开周一（小火车停运）。'},
+  {id:'jg',city:'busan',name:'南浦洞 · BIFF 广场 · 札嘎其',ko:'남포동 BIFF광장',emoji:'🥞',tag:'美食逛街',cost:1,night:true,ord:23,time:'2-3 小时',
+   hours:'BIFF/光复路 11:00–22:00；札嘎其 05:00–22:00（每月第1、3周二休）',
+   ticket:'免费入场',
+   food:'元祖黑糖坚果饼、富平罐头夜市（19:30 起）、南浦参鸡汤',
+   tip:'吃热乎现炸黑糖饼、逛光复路步行街和国际市场，晚上顺路去富平罐头夜市。'},
+  {id:'sm',city:'busan',name:'釜山塔 · 龙头山公园',ko:'부산타워',emoji:'🗼',tag:'夜景',cost:1,night:true,ord:24,time:'1 小时',
+   hours:'10:00–22:00（21:30 停入），全年无休',
+   ticket:'现场 12,000₩（线上常有折扣）',
+   bookLabel:'Klook 釜山塔优惠票',bookUrl:'https://www.klook.com/activity/224552-busan-tower-discount-ticket/',
+   food:'南浦洞参鸡汤、烤肠一条街',
+   tip:'南浦洞旁有扶梯直接上山，俯瞰釜山港夜景很省力。'}
 ];
+
+const FOODS = [
+  {city:'seoul',cat:'bbq',area:'往十里/马场洞',name:'马场洞韩牛一条街',ko:'마장동 축산물시장',emoji:'🥩',price:'约 45,000–65,000₩/人',hours:'10:00–22:00',dish:'必点：1++ 顶级韩牛雪花里脊（꽃등심）+ 肉眼。1 楼肉铺买肉、2 楼烤肉店按人头收席位费，性价比最高。'},
+  {city:'seoul',cat:'bbq',area:'明洞/乙支路',name:'王妃家烤肉（明洞总店）',ko:'왕비집 명동본점',emoji:'🔥',price:'约 30,000₩/人',hours:'11:30–22:00',dish:'必点：腌制猪排、雪花韩牛，全程店员帮忙烤，中文沟通友好，逛完明洞直接吃。'},
+  {city:'seoul',cat:'bbq',area:'弘大/新村',name:'小猪存钱罐石头烤肉',ko:'돼지저금통',emoji:'🥓',price:'约 20,000₩/人',hours:'14:00–01:00',dish:'必点：鹅卵石炭烤五花肉、盐烤猪颈肉，外焦里嫩不油腻，性价比超高。'},
+  {city:'seoul',cat:'bbq',area:'全城连锁',name:'桥村炸鸡 / BHC 炸鸡配啤酒',ko:'교촌치킨',emoji:'🍗',price:'约 15,000₩/人',hours:'12:00–23:30',dish:'必点：桥村蜂蜜炸鸡、BHC 芝士粉炸鸡（뿌링클）+ 芝士球，晚上回酒店点外卖绝配。'},
+  {city:'seoul',cat:'soup',area:'景福宫/西村',name:'土俗村参鸡汤',ko:'토속촌 삼계탕',emoji:'🍲',price:'约 20,000₩/人',hours:'10:00–22:00',dish:'必点：原味参鸡汤（附人参酒）、海鲜葱饼。逛完景福宫喝一锅热鸡汤瞬间回血。'},
+  {city:'seoul',cat:'soup',area:'东大门',name:'陈玉华老奶奶一只鸡',ko:'진옥화할매원조닭한마리',emoji:'🐔',price:'约 16,000₩/人',hours:'10:30–01:00',dish:'必点：一只鸡 + 年糕 + 刀削面 + 多加蒜泥，米其林必比登老字号，冬日首尔必吃第一名。'},
+  {city:'seoul',cat:'soup',area:'圣水洞',name:'圣水土豆排骨汤',ko:'소문난성수감자탕',emoji:'🥘',price:'约 12,000₩/人',hours:'24 小时营业',dish:'必点：猪脊骨土豆汤（감자탕）吃完加芝士炒饭，炖到脱骨超下饭。'},
+  {city:'seoul',cat:'soup',area:'明洞',name:'明洞饺子（总店）',ko:'명동교자 본점',emoji:'🥟',price:'约 11,000₩/人',hours:'10:30–21:00',dish:'必点：浓鸡汤刀削面 + 鲜肉蒸饺，米其林必比登连续多年上榜，上菜极快。'},
+  {city:'seoul',cat:'cafe',area:'安国/北村',name:'London Bagel Museum',ko:'런던베이글뮤지엄 안국',emoji:'🥯',price:'约 12,000₩/人',hours:'08:00–18:00',dish:'必点：香葱奶油芝士贝果、土豆芝士贝果、蘑菇浓汤。建议用 CatchTable 线上早点排号。'},
+  {city:'seoul',cat:'cafe',area:'圣水/益善洞',name:'自然岛盐面包 · Cafe Onion',ko:'자연도소금빵 성수',emoji:'🥐',price:'约 10,000₩/人',hours:'09:00–21:00',dish:'必点：刚出炉的黄油盐面包（一袋 4 个 12,000₩）、Onion 招牌雪山潘多洛面包。'},
+  {city:'seoul',cat:'cafe',area:'汉南洞',name:'Camel Coffee · 汉南洞',ko:'카멜커피 한남점',emoji:'☕',price:'约 7,000₩/人',hours:'10:00–20:00',dish:'必点：招牌焦糖奶油拿铁（Camel Coffee），逛汉南洞潮牌店中途歇脚首选。'},
+  {city:'seoul',cat:'cafe',area:'汝矣岛 The Hyundai',name:'Teddy Beurre House',ko:'테디뵈르하우스 더현대서울',emoji:'🧸',price:'约 11,000₩/人',hours:'10:30–20:00',dish:'必点：开心果可颂、法式焦糖酥，韩国最火的网红可颂店之一，室内暖和不用吹风。'},
+  {city:'busan',cat:'bbq',area:'西面/海云台',name:'味赞王盐烤肉',ko:'맛찬들왕소금구이',emoji:'🥩',price:'约 22,000₩/人',hours:'11:30–23:00',dish:'必点：3.5cm 熟成厚切五花肉、猪颈肉，全程店员代烤，配烤泡菜和大酱汤绝了。'},
+  {city:'busan',cat:'bbq',area:'海云台',name:'海云台暗牛排骨（老字号韩牛）',ko:'해운대암소갈비집',emoji:'🔥',price:'约 55,000₩/人',hours:'11:30–22:00（15:15-17 午休）',dish:'必点：生韩牛排骨、调味韩牛排骨 + 土豆粉条，釜山 60 年老店，建议提前排位。'},
+  {city:'busan',cat:'soup',area:'海云台/南浦',name:'水边最高猪肉汤饭',ko:'수변최고돼지국밥',emoji:'🍜',price:'约 11,000₩/人',hours:'08:00–22:00（部分店 24h）',dish:'必点：猪颈肉汤饭（항정국밥），汤鲜肉嫩毫无腥味，釜山冬日灵魂早餐。'},
+  {city:'busan',cat:'soup',area:'西面',name:'松亭三代猪肉汤饭',ko:'송정3대국밥',emoji:'🍲',price:'约 10,000₩/人',hours:'24 小时营业',dish:'西面猪肉汤饭一条街老字号，血肠汤饭和白切肉都很地道，随时都能吃上热乎饭。'},
+  {city:'busan',cat:'cafe',area:'白浅滩文化村',name:'Having Moment 悬崖海景咖啡',ko:'해빙모먼트',emoji:'🌅',price:'约 9,000₩/人',hours:'10:00–19:30',dish:'必点：黑芝麻拿铁 + 费南雪甜点，2 楼整面落地窗直面大海与日落。'},
+  {city:'busan',cat:'cafe',area:'田浦咖啡街',name:'Strut Coffee · 田浦甜品店',ko:'스트럿커피',emoji:'🍰',price:'约 8,000₩/人',hours:'11:00–21:00',dish:'釜山顶级精品手冲与拿铁，周边满街舒芙蕾、可露丽和设计师买手店。'}
+];
+
+const HOTELS = [
+  {city:'首尔',area:'明洞 / 乙支路',price:'¥700–1,300/晚',tags:['首次必选','购物免税最方便','机场大巴直达'],
+   pros:'下楼就是乐天/新世界免税店、Olive Young 旗舰店和换钱所；地铁 2/4 号线去景福宫、圣水洞、首尔站（坐 KTX）都超近。',
+   cons:'酒店房间偏小、旺季价格略高。'},
+  {city:'首尔',area:'弘大 / 延南洞',price:'¥500–950/晚',tags:['机场快线直达','吃喝夜生活','性价比高'],
+   pros:'仁川机场 AREX 直达不用换乘；烤肉、炸鸡、网红咖啡馆和潮牌店扎堆，年轻人氛围最好。',
+   cons:'去江南/圣水洞地铁约 35–40 分钟。'},
+  {city:'首尔',area:'圣水洞 / 汉南洞周边',price:'¥800–1,500/晚',tags:['潮牌买手店控','安静时髦','咖啡馆密集'],
+   pros:'逛潮牌快闪店、买手店和高端咖啡馆走路就能到，酒店普遍更新更设计感。',
+   cons:'机场过来需要换乘或打车。'},
+  {city:'釜山',area:'海云台 / 广安里',price:'¥550–1,100/晚',tags:['一线海景','蓝线公园/Spa Land 近','度假感强'],
+   pros:'推窗看海！离天空胶囊、新世界百货、Spa Land 和广安大桥夜景都很近，慢游体验最好。',
+   cons:'离釜山 KTX 站、甘川洞/南浦洞地铁约 40 分钟（打车约 25 分钟）。'},
+  {city:'釜山',area:'西面 / 南浦洞',price:'¥400–800/晚',tags:['交通枢纽','逛街吃烤肉方便','性价比最高'],
+   pros:'西面是釜山地铁 1/2 号线换乘中心，去海云台和南浦洞都在中间；田浦咖啡街、乐天免税店和烤肉店全在步行范围内。',
+   cons:'看不到海景，偏城市商圈。'}
+];
+
+const CHECKLIST = [
+  ['证件与预约',[
+    ['p1','护照原件（有效期需 6 个月以上）'],
+    ['p2','韩国签证已出签 + 行程单/酒店预订单截图'],
+    ['p3','釜山天空胶囊官网预约确认单'],
+    ['p4','首尔↔釜山 KTX 高铁票预订（Korail）'],
+    ['p5','Visa / Mastercard 实体卡 + 少量韩元现金（市场小吃用）']
+  ]],
+  ['二月冬季保暖',[
+    ['w1','长款防风羽绒服（首尔早晚 -6°C）'],
+    ['w2','保暖内衣 + 易脱外套（室内暖气 24°C+，洋葱穿法）'],
+    ['w3','围巾、针织帽、触屏手套'],
+    ['w4','暖宝宝贴 + 润唇膏 + 高保湿面霜（韩国冬天很干）'],
+    ['w5','防滑好走的运动鞋/雪地靴（逛街日均 1.5 万步）']
+  ]],
+  ['手机必备 App',[
+    ['a1','Naver Map（导航必备，已支持中文）'],
+    ['a2','Papago（韩语拍照翻译菜单神器）'],
+    ['a3','CatchTable Global（网红餐厅/伦敦贝果线上排号）'],
+    ['a4','Uber / Kakao T（韩国打车，Uber 可直接绑国际卡）'],
+    ['a5','乐天/新罗网上免税店 App（提前领券下单机场提货）']
+  ]],
+  ['电子与杂物',[
+    ['e1','韩国流量卡 / eSIM / 随身 WiFi'],
+    ['e2','德标双圆孔转换插头（韩国 220V 圆孔）+ 充电宝'],
+    ['e3','28 寸大行李箱 + 折叠购物袋（预留免税店/潮牌战利品空间）']
+  ]]
+];
+
 const CITY = {seoul:'首尔', busan:'釜山'};
-const RECOMMEND = ['gbg','bc','isd','gjm','md','nst','ss','hd','nami','hu','spa','gal','gc','hny','jg'];
+const RECOMMEND = ['gbg','bc','isd','md','hnd','ss','hr','lwt','hd','hu','spa','gal','smg','hny','jg'];
 const WEEK = ['周日','周一','周二','周三','周四','周五','周六'];
 const $ = id => document.getElementById(id);
 const byId = Object.fromEntries(SPOTS.map(s=>[s.id,s]));
-const naver = s => 'https://map.naver.com/p/search/' + encodeURIComponent(s.ko);
-const gmap = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.ko);
+const naver = ko => 'https://map.naver.com/p/search/' + encodeURIComponent(ko);
+const gmap = ko => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ko);
 
 let selected = new Set(RECOMMEND);
 let filter = 'all';
+let foodCity = 'all', foodCat = 'all';
+let activeTool = 'budget';
+let checked = {};
+let budget = {people:2, flight:2600, hotel:850, food:320, shop:3000, misc:900};
 
 function loadState(){
+  try {
+    checked = JSON.parse(localStorage.getItem('kr_chk_v3')||'{}') || {};
+    const b = JSON.parse(localStorage.getItem('kr_bud_v3')||'null');
+    if (b && typeof b==='object') budget = {...budget, ...b};
+  } catch(e){}
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.has('s')){
-    const ids = p.get('s').split(',').filter(id=>byId[id]);
-    selected = new Set(ids);
+    selected = new Set(p.get('s').split(',').filter(id=>byId[id]));
     if (p.get('d')) $('startDate').value = p.get('d');
     if (p.get('o')==='bs' || p.get('o')==='sb') $('order').value = p.get('o');
+    if (p.get('p')==='std' || p.get('p')==='chill') $('pace').value = p.get('p');
     return;
   }
   try {
-    const s = JSON.parse(localStorage.getItem('kr_trip_sel')||'null');
+    const s = JSON.parse(localStorage.getItem('kr_trip_sel_v3')||'null');
     if (Array.isArray(s)) selected = new Set(s.filter(id=>byId[id]));
   } catch(e){}
 }
-function save(){
-  try { localStorage.setItem('kr_trip_sel', JSON.stringify([...selected])); } catch(e){}
-}
+const saveSel = () => { try{localStorage.setItem('kr_trip_sel_v3',JSON.stringify([...selected]));}catch(e){} };
+const saveChk = () => { try{localStorage.setItem('kr_chk_v3',JSON.stringify(checked));}catch(e){} };
+const saveBud = () => { try{localStorage.setItem('kr_bud_v3',JSON.stringify(budget));}catch(e){} };
+
 function shareUrl(){
-  const p = new URLSearchParams({s:[...selected].join(','), d:$('startDate').value||'2027-02-13', o:$('order').value||'sb'});
+  const p = new URLSearchParams({
+    s:[...selected].join(','),
+    d:$('startDate').value||'2027-02-13',
+    o:$('order').value||'sb',
+    p:$('pace').value||'chill'
+  });
   return location.origin + location.pathname + '#' + p.toString();
 }
 function toast(msg){
@@ -257,19 +486,20 @@ async function copyText(txt, okMsg){
 }
 
 function renderFilter(){
-  const opts = [['all','全部'],['seoul','首尔市区'],['trip','近郊一日游'],['busan','釜山'],['sel','已选']];
+  const opts = [['all','全部'],['seoul','首尔市区'],['shop','🛍️ 潮牌购物'],['trip','近郊一日游'],['busan','釜山'],['sel','已选']];
   $('cityFilter').innerHTML = opts.map(([k,v])=>`<button data-f="${k}" class="chip ${filter===k?'chip-on':''}">${v}</button>`).join('');
 }
 function matches(s){
   if (filter==='all') return true;
   if (filter==='sel') return selected.has(s.id);
+  if (filter==='shop') return !!s.shop;
   if (filter==='trip') return !!s.trip;
   if (filter==='seoul') return s.city==='seoul' && !s.trip;
   return s.city===filter;
 }
 function renderSpots(){
   renderFilter();
-  const groups = [['seoul',false,'🏙️ 首尔市区'],['seoul',true,'🚌 首尔近郊一日游'],['busan',false,'🌊 釜山']];
+  const groups = [['seoul',false,'🏙️ 首尔市区（含潮牌 & 免税购物）'],['seoul',true,'🚌 首尔近郊一日游'],['busan',false,'🌊 釜山']];
   let html='';
   for (const [c,trip,title] of groups){
     const list = SPOTS.filter(s=>s.city===c && !!s.trip===trip && matches(s));
@@ -281,8 +511,9 @@ function renderSpots(){
         <button data-detail="${s.id}" class="spot-main">
           <div class="ico">${s.emoji}</div>
           <div class="spot-info">
-            <div class="spot-name">${s.name}</div>
-            <div class="spot-meta">${s.tag} · ${s.time}${s.night?' · 🌙 适合晚上':''}</div>
+            <div class="spot-name">${s.name}${s.alert?' ⚠️':''}</div>
+            <div class="spot-meta">${s.tag} · ${s.time}${s.night?' · 🌙 晚上':''}${s.bookUrl?' · 🎫 售票':''}</div>
+            <div class="spot-hrs">🕒 ${s.hours}</div>
           </div>
         </button>
         <button data-toggle="${s.id}" class="add-btn ${on?'chip-on':''}">${on?'✓':'＋'}</button>
@@ -293,6 +524,7 @@ function renderSpots(){
   $('heroCount').textContent = `已选 ${selected.size} 个`;
   $('navBadge').textContent = selected.size ? `(${buildRoute().length}天)` : '';
 }
+
 function openDetail(id){
   const s = byId[id], on = selected.has(id);
   $('sheetBody').innerHTML = `
@@ -301,15 +533,22 @@ function openDetail(id){
       <div style="font-size:36px">${s.emoji}</div>
       <div><div style="font-size:18px;font-weight:700">${s.name}</div><div style="font-size:12px;color:var(--muted)">${CITY[s.city]}${s.trip?' 近郊':''} · ${s.ko}</div></div>
     </div>
-    <div class="grid2" style="margin-top:14px">
+    ${s.alert?`<div class="danger">🚨 ${s.alert}</div>`:''}
+    ${s.closed?`<div class="warn">⚠️ ${s.closed.map(d=>WEEK[d]).join('、')}闭馆/不开放</div>`:''}
+    <div class="info-box" style="margin-top:12px">
+      <div class="info-k">🕒 营业时间（二月冬季参考）</div>
+      <div class="info-v">${s.hours}</div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
       <div class="info-box"><div class="info-k">建议时长</div><div class="info-v">${s.time}</div></div>
       <div class="info-box"><div class="info-k">门票/花费</div><div class="info-v">${s.ticket}</div></div>
     </div>
-    ${s.closed?`<div class="warn">⚠️ ${s.closed.map(d=>WEEK[d]).join('、')}闭馆/不开放</div>`:''}
+    ${s.bookUrl?`<a href="${s.bookUrl}" target="_blank" rel="noopener" class="btn btn-ticket">🎫 ${s.bookLabel||'在线购票 / 预约'} ↗</a>`:''}
     <p style="margin:12px 0 0;line-height:1.65">${s.tip}</p>
-    <div class="grid2" style="margin-top:14px">
-      <a href="${naver(s)}" target="_blank" rel="noopener" class="btn btn-ghost">🟢 Naver 地图</a>
-      <a href="${gmap(s)}" target="_blank" rel="noopener" class="btn btn-ghost">🗺️ Google 地图</a>
+    ${s.food?`<div class="food-box"><b>🍜 周边必吃：</b>${s.food}</div>`:''}
+    <div class="grid2" style="margin-top:12px">
+      <a href="${naver(s.ko)}" target="_blank" rel="noopener" class="btn btn-ghost">🟢 Naver 地图</a>
+      <a href="${gmap(s.ko)}" target="_blank" rel="noopener" class="btn btn-ghost">🗺️ Google 地图</a>
     </div>
     <button data-toggle="${s.id}" data-close="1" class="btn ${on?'btn-ghost':'btn-primary'}" style="width:100%;margin-top:10px">${on?'从行程中移除':'＋ 加入行程'}</button>`;
   $('sheet').classList.remove('hidden');
@@ -317,6 +556,8 @@ function openDetail(id){
 const closeSheet = () => $('sheet').classList.add('hidden');
 
 function packCity(city, firstDayCap){
+  const chill = $('pace') && $('pace').value==='chill';
+  const dayCap = chill ? 1 : 2;
   const sel = SPOTS.filter(s=>s.city===city && selected.has(s.id)).sort((a,b)=>a.ord-b.ord);
   const dayItems = sel.filter(s=>!s.night), nightItems = sel.filter(s=>s.night);
   if (!sel.length) return [];
@@ -325,129 +566,15 @@ function packCity(city, firstDayCap){
   let cur = newDay(firstDayCap);
   for (const s of dayItems){
     if (s.trip){ const d = newDay(0); d.items.push(s); d.trip=true; continue; }
-    if (cur.trip || cur.cap < s.cost){ cur = newDay(2); }
-    cur.items.push(s); cur.cap -= s.cost;
+    const need = chill ? 1 : s.cost;
+    if (cur.trip || cur.cap < need){ cur = newDay(dayCap); }
+    cur.items.push(s); cur.cap -= need;
   }
   const order = [...days.filter(d=>!d.trip), ...days.filter(d=>d.trip)];
   let i=0;
   for (const s of nightItems){
     while (i<order.length && order[i].night.length>=1) i++;
-    if (i>=order.length){ const d=newDay(2); order.push(d); }
+    if (i>=order.length){ const d=newDay(dayCap); order.push(d); }
     order[i].night.push(s);
   }
-  return days.filter(d=>d.items.length||d.night.length);
-}
-function buildRoute(){
-  const cities = $('order') && $('order').value==='bs' ? ['busan','seoul'] : ['seoul','busan'];
-  const route = [];
-  const used = cities.filter(c=>SPOTS.some(s=>s.city===c && selected.has(s.id)));
-  used.forEach((c,idx)=>{
-    const days = packCity(c, idx===0 ? 0 : 1);
-    days.forEach((d,j)=>{
-      if (j===0) d.head = idx===0 ? `✈️ 抵达${CITY[c]}，入住酒店` : `🚄 KTX ${CITY[used[idx-1]]} → ${CITY[c]}（约 2.5 小时）`;
-      route.push(d);
-    });
-  });
-  if (route.length) route.push({city:used[used.length-1], items:[], night:[], head:`🧳 ${CITY[used[used.length-1]]}最后采购 → 机场返程`, last:true});
-  return route;
-}
-function fmtDate(base, n){
-  const d = new Date(base+'T00:00:00'); d.setDate(d.getDate()+n);
-  return {txt:`${d.getMonth()+1}/${d.getDate()} ${WEEK[d.getDay()]}`, wd:d.getDay()};
-}
-function renderRoute(){
-  const route = buildRoute();
-  const base = $('startDate').value || '2027-02-13';
-  if (!route.length){
-    $('routeSummary').innerHTML = '还没选景点，先去「景点」页勾选吧～';
-    $('routeDays').innerHTML=''; return;
-  }
-  const nS = route.filter(d=>d.city==='seoul').length, nB = route.filter(d=>d.city==='busan').length;
-  const end = fmtDate(base, route.length-1).txt;
-  $('routeSummary').innerHTML = `<b>${route.length} 天 ${route.length-1} 晚</b> · ${fmtDate(base,0).txt} → ${end}<div style="font-size:12px;color:var(--muted);margin-top:3px">${nS?`首尔 ${nS} 天`:''}${nS&&nB?' · ':''}${nB?`釜山 ${nB} 天`:''} · 共 ${selected.size} 个景点</div>`;
-  $('routeDays').innerHTML = route.map((d,i)=>{
-    const dt = fmtDate(base,i);
-    const slots = [];
-    const labels = d.items.length===1 && d.items[0].cost===2 ? ['全天'] : ['上午','下午'];
-    d.items.forEach((s,k)=>slots.push([d.trip?'全天':(d.items.length===1&&s.cost===2?'全天':labels[k]||'下午'), s]));
-    d.night.forEach(s=>slots.push(['晚上', s]));
-    const warn = [...d.items,...d.night].filter(s=>s.closed && s.closed.includes(dt.wd));
-    return `<div class="card">
-      <div class="day-head">
-        <div class="day-title">Day ${i+1} <span class="day-date">· ${dt.txt}</span></div>
-        <span class="city-pill ${d.city==='seoul'?'pill-s':'pill-b'}">${CITY[d.city]}${d.trip?' 近郊':''}</span>
-      </div>
-      ${d.head?`<div class="day-note">${d.head}</div>`:''}
-      ${warn.map(s=>`<div class="warn">⚠️ ${s.name} ${WEEK[dt.wd]}闭馆，建议调整出发日期或换天</div>`).join('')}
-      <div class="tl">
-        ${slots.map(([t,s])=>`<div class="tl-item">
-          <span class="tl-dot"></span>
-          <div class="tl-slot">${t}</div>
-          <button data-detail="${s.id}" class="tl-name">${s.emoji} ${s.name}</button>
-          <div class="tl-links">
-            <a href="${naver(s)}" target="_blank" rel="noopener">Naver 导航</a>
-            <a href="${gmap(s)}" target="_blank" rel="noopener">Google</a>
-            <span>${s.time}</span>
-          </div>
-        </div>`).join('')}
-        ${!d.trip && !d.last && d.cap>0 ? `<div class="tl-slot">🛍️ 剩余时间：自由逛街 / 咖啡馆</div>`:''}
-        ${d.last?`<div class="tl-slot">建议提前 3 小时到机场，免税店退税在出境前办理</div>`:''}
-      </div>
-    </div>`;
-  }).join('');
-}
-function routeText(){
-  const route = buildRoute(), base = $('startDate').value || '2027-02-13';
-  let t = `🇰🇷 韩国 ${route.length} 天行程\n`;
-  route.forEach((d,i)=>{
-    t += `\nDay ${i+1}（${fmtDate(base,i).txt}）${CITY[d.city]}\n`;
-    if (d.head) t += `  ${d.head}\n`;
-    d.items.forEach(s=>t+=`  · ${s.name}\n`);
-    d.night.forEach(s=>t+=`  🌙 ${s.name}\n`);
-  });
-  return t;
-}
-
-$('tab-tips').innerHTML = [
-  ['🧥 天气 & 穿衣','二月中旬首尔白天 0~5°C、早晚可到 -6°C 以下，体感更冷；釜山温和一些（0~9°C）。羽绒服、围巾、手套、暖宝宝必备，室内暖气很足建议洋葱式穿法。'],
-  ['📅 节假日提醒','2027 年春节（설날）在 2 月 6 日前后，二月中旬已过高峰，大部分店铺正常营业。若出发日期靠近春节，部分小店和市场会休息。'],
-  ['🛂 入境','中国护照赴韩需签证（济州岛免签除外），请提前确认最新政策；出发前查一下是否需要 K-ETA 或其他电子入境登记。'],
-  ['🚇 交通','办一张 T-money 交通卡（便利店可买可充值），首尔/釜山地铁公交通用。首尔 ↔ 釜山坐 KTX 约 2.5 小时、约 6 万₩，在 Korail 官网或 App 提前订。'],
-  ['🗺️ 地图 App','韩国 Google 地图导航不完整，强烈推荐 Naver Map（有中文）或 KakaoMap。本页每个景点都有 Naver 链接，点开直接导航。'],
-  ['📱 网络 & 支付','机场租随身 WiFi 或买 eSIM；大部分地方能刷 Visa/Master，部分地方支持支付宝/微信。市场小摊最好备点现金。'],
-  ['✈️ 机票建议','推荐「开口程」：飞首尔进、釜山出（或反过来），省掉一次回程 KTX。'],
-  ['💸 退税','单笔满 15,000₩ 可退税，很多商场可即时退税（出示护照）；机场出境前在自助机确认。']
-].map(([h,b])=>`<div class="card"><div class="tip-h">${h}</div><p class="tip-p">${b}</p></div>`).join('');
-
-document.addEventListener('click', e=>{
-  const t = e.target.closest('button,[data-f]'); if (!t) return;
-  if (t.dataset.f){ filter=t.dataset.f; renderSpots(); return; }
-  if (t.dataset.toggle){
-    const id=t.dataset.toggle;
-    selected.has(id)?selected.delete(id):selected.add(id); save();
-    toast(selected.has(id)?'已加入行程 ✓':'已移除');
-    if (t.dataset.close) closeSheet();
-    renderSpots(); renderRoute(); return;
-  }
-  if (t.dataset.detail){ openDetail(t.dataset.detail); return; }
-  if (t.dataset.tab){ switchTab(t.dataset.tab); return; }
-});
-$('sheetMask').onclick = closeSheet;
-$('btnRec').onclick = ()=>{ selected=new Set(RECOMMEND); save(); renderSpots(); renderRoute(); toast('已套用推荐组合'); };
-$('btnClear').onclick = ()=>{ selected.clear(); save(); renderSpots(); renderRoute(); };
-$('startDate').onchange = renderRoute;
-$('order').onchange = ()=>{ renderRoute(); renderSpots(); };
-$('btnCopy').onclick = ()=>copyText(routeText(),'文字行程已复制，可直接发微信');
-$('btnShare').onclick = ()=>copyText(shareUrl(),'当前路线链接已复制，朋友点开即见同样行程');
-
-function switchTab(name){
-  ['spots','route','tips'].forEach(n=>$('tab-'+n).classList.toggle('hidden', n!==name));
-  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.toggle('tab-on', b.dataset.tab===name));
-  if (name==='route') renderRoute();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-loadState(); renderSpots(); renderRoute();
-if (location.hash.includes('s=')) switchTab('route');
-</script>
-</body>
-</html>
+  return days.
