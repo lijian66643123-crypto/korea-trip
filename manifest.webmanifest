@@ -1,0 +1,18 @@
+{
+  "name": "二月韩国 7 天定制攻略 · 釜山+首尔",
+  "short_name": "韩国7天攻略",
+  "description": "2027年2月釜山看海+首尔扫货定制攻略：路线排程、地铁出口、潮牌美妆清单、酱蟹海鲜、航班算KTX、韩语大字卡与AA记账（支持离线）",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#4f46e5",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
