@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18343a">
+<meta name="description" content="北京八日冬季旅行清单，支持中文与罗马尼亚语切换、点击勾选和独立进度保存。">
+<title>北京冬日旅行清单 · 2027</title>
+<style>
+:root{--bg:#f4f2eb;--paper:#fffefa;--ink:#18343a;--muted:#78817e;--line:#e6e2d8;--green:#356e68;--greenlite:#e7f0eb;--rust:#bd7952;--shadow:0 8px 24px #18343a0b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.wrap{width:min(100%,760px);margin:0 auto;padding:0 14px calc(38px + env(safe-area-inset-bottom))}
+.hero{margin:0 -14px 14px;padding:24px 20px 22px;color:white;background:linear-gradient(145deg,#18343a 0%,#315d59 68%,#82917b 100%);border-radius:0 0 25px 25px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff28;border-radius:50%;right:-90px;top:-115px;box-shadow:0 0 0 25px #ffffff09,0 0 0 54px #ffffff08;pointer-events:none}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.eyebrow{font-size:10px;letter-spacing:.2em;opacity:.8}
+.lang{min-height:42px;padding:8px 14px;border:1px solid #ffffff70;background:#ffffff18;color:#fff;border-radius:99px;font-size:13px}
+h1{position:relative;z-index:1;font:500 clamp(29px,7vw,42px)/1.16 Georgia,"Songti SC",serif;margin:18px 0 8px}
+.subtitle{position:relative;z-index:1;font-size:12px;opacity:.9;margin:0;max-width:32em}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;position:relative;z-index:1}
+.chips span{font-size:10px;padding:5px 9px;border:1px solid #ffffff40;border-radius:99px;background:#ffffff13}
+.progress,.day,.itemcard{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.progress{padding:14px 15px;margin-bottom:13px}
+.progresshead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.muted{font-size:11px;color:var(--muted)}
+.count{font:25px Georgia,serif;white-space:nowrap}
+.track{height:7px;border-radius:99px;background:#ebe8df;overflow:hidden;margin-top:10px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#356e68,#91a48d);transition:width .18s}
+.localnote{font-size:10px;color:var(--muted);margin-top:9px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 13px}
+.tab{min-height:46px;border:1px solid var(--line);background:#ffffff75;color:var(--muted);padding:9px 5px;border-radius:12px;font-size:12px}
+.tab.active{background:var(--ink);border-color:var(--ink);color:white}
+.panel{display:none}
+.panel.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:8px 2px 10px}
+.heading h2{font:500 23px Georgia,"Songti SC",serif;margin:0}
+.heading p{font-size:10px;color:var(--muted);margin:0;text-align:right}
+.day{margin:9px 0;overflow:hidden}
+.day summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 13px;min-height:68px;cursor:pointer;touch-action:manipulation}
+.day summary::-webkit-details-marker{display:none}
+.num{font:24px Georgia,serif;color:var(--green);min-width:30px}
+.daymain{flex:1;min-width:0}
+.dayname{display:block;font-size:13px;font-weight:650;line-height:1.4}
+.date{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.daycount{font-size:10px;color:var(--muted);white-space:nowrap}
+.arrow{color:#8a9690;transition:transform .2s}
+.day[open] .arrow{transform:rotate(180deg)}
+.daybody{padding:0 14px 12px;border-top:1px solid var(--line)}
+.intro{font-size:11px;color:var(--muted);padding:10px 0 2px;margin:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0eee8;cursor:pointer;min-height:48px}
+.task:last-child{border-bottom:0}
+.task input{appearance:none;-webkit-appearance:none;flex:0 0 21px;width:21px;height:21px;margin:1px 0 0;border:1.5px solid #aab7af;border-radius:6px;background:white;cursor:pointer;position:relative}
+.task input:checked{background:var(--green);border-color:var(--green)}
+.task input:checked:after{content:"✓";position:absolute;color:white;font-size:15px;left:4px;top:-2px;font-weight:700}
+.tasktext{flex:1;min-width:0}
+.tasktitle{display:block;font-size:12px;font-weight:650;line-height:1.45}
+.taskdetail{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.55}
+.task.done .tasktitle{text-decoration:line-through;color:#929b96}
+.task.done .taskdetail{opacity:.65}
+.time{font-size:10px;color:var(--rust);font-weight:650;margin-right:5px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 5px}
+.choice button{min-height:43px;border:1px solid var(--line);border-radius:11px;padding:8px 7px;background:#faf9f4;color:var(--muted);font-size:11px}
+.choice button.selected{background:var(--greenlite);color:var(--green);border-color:#a8c1b5;font-weight:700}
+.hint{font-size:10px;color:var(--muted);margin:4px 0 8px}
+.itemcard{padding:12px 14px;margin:9px 0}
+.itemcard .task{padding:1px 0;border:0}
+.sub{font-size:10.5px;color:var(--muted);margin:7px 0 0 31px;line-height:1.55}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.action{min-height:45px;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:9px 10px;font-size:11px;color:var(--ink)}
+.action.primary{background:var(--green);color:white;border-color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:18px 6px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#18343a;color:white;border-radius:99px;padding:10px 15px;font-size:11px;z-index:5;max-width:calc(100vw - 28px);text-align:center;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b4cfc0;outline-offset:2px}
+@media(min-width:600px){.wrap{padding-left:20px;padding-right:20px}.hero{margin-left:-20px;margin-right:-20px;padding:30px 27px 25px}.day summary{padding:16px 18px}.daybody{padding:0 18px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="hero-top"><span class="eyebrow">BEIJING · WINTER 2027</span><button class="lang" id="lang" type="button">Română ↗</button></div>
+ <h1 id="title">北京冬日旅行清单</h1>
+ <p class="subtitle" id="subtitle">慢慢走，认真看，把八天的北京装进行李。</p>
+ <div class="chips"><span>2027.01.19 — 01.26</span><span id="duration">8天 · 7晚</span><span id="mood">自在探索 · 冬日限定</span></div>
+</header>
+<section class="progress" aria-label="Progress">
+ <div class="progresshead"><span class="muted" id="progresslabel">旅程完成进度</span><strong class="count" id="count">0 / 44</strong><span class="muted" id="pct">0%</span></div>
+ <div class="track"><div class="fill" id="fill"></div></div>
+ <div class="localnote" id="localnote">🔒 独立清单：只保存在当前设备的浏览器，不与朋友同步。</div>
+</section>
+<nav class="tabs" aria-label="Checklist sections">
+ <button class="tab active" type="button" data-panel="trip" id="tabtrip" aria-selected="true">每日行程</button>
+ <button class="tab" type="button" data-panel="book" id="tabbook" aria-selected="false">预约与门票</button>
+ <button class="tab" type="button" data-panel="prep" id="tabprep" aria-selected="false">出发准备</button>
+</nav>
+<section class="panel active" id="trip"><div class="heading"><h2 id="triphead">八日漫游</h2><p id="triphint">点选方框，记录每一步</p></div><div id="days"><p class="muted">正在载入行程…</p></div></section>
+<section class="panel" id="book"><div class="heading"><h2 id="bookhead">提前安排</h2><p id="bookhint">按建议时间预订</p></div><div id="bookings"><p class="muted">正在载入预约事项…</p></div></section>
+<section class="panel" id="prep"><div class="heading"><h2 id="prephead">出发前检查</h2><p id="prephint">轻装但别漏掉重要事项</p></div><div id="preparations"><p class="muted">正在载入出发准备…</p></div></section>
+<div class="actions"><button class="action primary" id="share" type="button">分享清单链接</button><button class="action" id="reset" type="button">重置我的勾选</button></div>
+<footer id="foot">每个人的完成状态独立保存在自己的浏览器中。分享的是清单模板，不会分享你的勾选记录。</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const DATA={"T":{"zh":{"title":"北京冬日旅行清单","subtitle":"慢慢走，认真看，把八天的北京装进行李。","duration":"8天 · 7晚","mood":"自在探索 · 冬日限定","progress":"旅程完成进度","local":"🔒 独立清单：只保存在当前设备的浏览器，不与朋友同步。","trip":"每日行程","book":"预约与门票","prep":"出发准备","triphead":"八日漫游","triphint":"点选方框，记录每一步","bookhead":"提前安排","bookhint":"按建议时间预订","prephead":"出发前检查","prephint":"轻装但别漏掉重要事项","share":"分享清单链接","reset":"重置我的勾选","foot":"每个人的完成状态独立保存在自己的浏览器中。分享的是清单模板，不会分享你的勾选记录。","a":"A · 环球影城","b":"B · 购物 + SPA","choose":"两种方案二选一；切换方案会显示对应清单。","confirm":"确定清空这台设备上的所有勾选吗？","resetdone":"已重置当前设备的清单","copied":"链接已复制，可以发给朋友","copyfail":"请复制浏览器地址栏中的链接","sharetitle":"北京冬日旅行清单 · 2027","sharetext":"北京8天旅行清单，可切换中文/罗马尼亚语，每个人独立勾选。","bookingpill":"预约事项"},"ro":{"title":"Lista de călătorie – Beijing","subtitle":"Descoperă orașul în ritmul tău și bucură-te de opt zile de iarnă.","duration":"8 zile · 7 nopți","mood":"Explorare relaxată · Iarnă","progress":"Progresul călătoriei","local":"🔒 Listă individuală: se salvează doar în browserul acestui dispozitiv, fără sincronizare cu prietenii.","trip":"Itinerar zilnic","book":"Rezervări și bilete","prep":"Pregătiri","triphead":"Opt zile în Beijing","triphint":"Bifează fiecare activitate pe măsură ce o faci","bookhead":"Rezervări în avans","bookhint":"Respectă intervalele recomandate","prephead":"Înainte de plecare","prephint":"Verifică lucrurile esențiale","share":"Distribuie linkul listei","reset":"Resetează bifele mele","foot":"Progresul fiecărei persoane este salvat separat în propriul browser. Linkul distribuie doar lista, nu și bifele tale.","a":"A · Universal Studios","b":"B · Shopping + SPA","choose":"Alege una dintre cele două variante; lista se adaptează opțiunii selectate.","confirm":"Ștergi toate bifele salvate pe acest dispozitiv?","resetdone":"Lista acestui dispozitiv a fost resetată","copied":"Link copiat. Îl poți trimite prietenilor.","copyfail":"Copiază linkul din bara de adrese a browserului","sharetitle":"Lista de călătorie – Beijing 2027","sharetext":"Lista pentru 8 zile în Beijing. Poți schimba limba și bifa activitățile independent.","bookingpill":"Rezervare"}},"D":[{"date":"19 IAN · MARȚI","zh":"抵达、休息与什刹海冬日风情","ro":"Sosire, odihnă și farmecul de iarnă din Shichahai","iz":"抵达日不赶行程，下午约14:30出门。","ir":"Ziua sosirii este lejeră; ieșire din hotel în jurul orei 14:30.","items":[["d1a","机场接送、酒店入住与休息","Transfer de la aeroport, check-in la hotel și odihnă","上午","Dimineața","先适应时差，留足休息时间。","Acordă-ți timp pentru odihnă și acomodarea cu fusul orar."],["d1b","漫步后海与什刹海湖区","Plimbare pe lângă lacul Houhai și prin Shichahai","约14:30","~14:30","欣赏老北京胡同与冬日湖景。","Descoperă hutongurile vechi și peisajul lacurilor iarna."],["d1c","体验冰上活动","Încearcă activitățile pe gheață","下午","După-amiază","视开放情况体验传统冰车或双人冰上自行车。","În funcție de disponibilitate, încearcă săniile tradiționale sau bicicletele duble pe gheață."],["d1d","逛烟袋斜街与鼓楼，找咖啡馆喝热饮","Explorează Yandai Xiejie și Turnul Tobei; oprește-te la o cafenea","下午","După-amiază","悠闲散步，喝一杯热饮。","Plimbare relaxată și o băutură caldă."],["d1e","晚餐：南门涮肉（南门涮肉）","Cină: Nanmen Shuanrou (南门涮肉)","晚餐","Cină","尝试铜锅涮羊肉、清汤与芝麻酱。","Încearcă hot pot tradițional în vas de cupru, cu miel și sos de susan."]]},{"date":"20 IAN · MIERCURI","zh":"帝都巡礼与故宫日落","ro":"Beijingul imperial și apusul peste Orașul Interzis","iz":"核心景点日，预留故宫约3.5—4小时。","ir":"Ziua principalelor obiective imperiale; rezervă aproximativ 3,5–4 ore pentru Palatul Imperial.","items":[["d2a","10:00 前往天安门广场","10:00 – Piața Tiananmen","10:00","10:00","拍照后经天安门进入午门方向。","Oprire pentru fotografii, apoi mergi spre Poarta Meridianului."],["d2b","参观故宫博物院","Vizitează Muzeul Palatului (Orașul Interzis)","3.5—4小时","3,5–4 ore","从午门进入，游览三大殿与珍宝馆等区域；必须携带护照原件。","Intrare prin Poarta Meridianului; explorează sălile principale și Galeria Comorilor. Pașaportul original este obligatoriu."],["d2c","可选：提前安排英文私人导游或多语言语音导览","Opțional: rezervă un ghid privat în engleză sau un audio-ghid multilingv","提前安排","În avans","帮助理解宫殿历史与建筑。","Pentru a înțelege mai bine istoria și arhitectura palatului."],["d2d","15:30 登景山公园万春亭看故宫全景","15:30 – Parcul Jingshan și Pavilionul Wanchun","15:30","15:30","从神武门出故宫，步行上山约15分钟。","Ieși prin poarta Shenwumen și urcă aproximativ 15 minute pentru panorama palatului."],["d2e","晚餐：四季民福烤鸭（故宫店）","Cină: Siji Minfu Roast Duck (filiala Orașul Interzis)","晚餐","Cină","可在线取号；尽量争取窗边座位。","Ia număr de ordine online; dacă se poate, cere o masă lângă fereastră."]]},{"date":"21 IAN · JOI","zh":"慕田峪长城与三里屯夜生活","ro":"Marele Zid Mutianyu și seara în Sanlitun","iz":"建议包车往返，单程约1.5小时。","ir":"Recomandat transfer privat; aproximativ 1,5 ore pe sens.","items":[["d3a","10:00 出发前往慕田峪长城","10:00 – Plecare spre Marele Zid Mutianyu","10:00","10:00","建议预约私家车/司机，减少转车折腾。","Rezervă o mașină privată sau un șofer pentru o deplasare confortabilă."],["d3b","购买长城套票：景区接驳车、上行缆车、下行滑道","Cumpără pachetul: autobuz intern, telecabină la urcare și tobogan la coborâre","到达后","La sosire","按体力和天气确认项目是否开放。","Verifică disponibilitatea în funcție de vreme și de nivelul de energie."],["d3c","晚上逛三里屯太古里","Seara: explorează Taikoo Li Sanlitun","晚上","Seara","体验现代北京的餐厅、精酿酒吧与特色小酒吧。","Descoperă restaurante, berării artizanale și baruri discrete."]]},{"date":"22 IAN · VINERI","zh":"天坛与古寺庭院里的精致晚餐","ro":"Templul Cerului și o cină rafinată într-o curte istorică","iz":"上午游览天坛，下午慢逛前门胡同。","ir":"Vizitează Templul Cerului dimineața și plimbă-te prin hutongurile din Qianmen după-amiaza.","items":[["d4a","10:30 游览天坛公园","10:30 – Vizitează Templul Cerului (Tiantan)","10:30","10:30","重点看祈年殿、丹陛桥与回音壁。","Vezi Sala Rugăciunii pentru Recolte Bune, Podul Danbi și Zidul Ecoului."],["d4b","下午逛前门大街与杨梅竹斜街","După-amiază: Qianmen și Yangmeizhu Xiejie","下午","După-amiază","逛老店、茶馆与文化纪念品商店。","Descoperă magazine istorice, ceainării și suveniruri culturale."],["d4c","晚餐：TRB Hutong（必须提前预约）","Cină: TRB Hutong (rezervare obligatorie în avans)","晚餐","Cină","位于清代古寺院落，建议提前1—2周订位。","Restaurant într-o curte de templu din dinastia Qing; rezervă cu 1–2 săptămâni înainte."]]},{"date":"23 IAN · SÂMBĂTĂ","zh":"冰封皇家园林与当代艺术","ro":"Grădina imperială înghețată și arta contemporană","iz":"上午颐和园，下午798艺术区，晚上国贸。","ir":"Palatul de Vară dimineața, cartierul 798 după-amiaza și Guomao seara.","items":[["d5a","10:30 游览颐和园","10:30 – Vizitează Palatul de Vară (Yiheyuan)","10:30","10:30","走长廊、登佛香阁，欣赏结冰的昆明湖与十七孔桥。","Parcurge Coridorul Lung, urcă la Foxiangge și admiră Lacul Kunming înghețat și Podul cu 17 Arce."],["d5b","下午前往798艺术区","După-amiază: Districtul de Artă 798","下午","După-amiază","打车前往，逛画廊、室内展览与咖啡馆。","Mergi cu taxiul; vizitează galerii, expoziții interioare și cafenele."],["d5c","晚上逛国贸商城与CBD，找观景酒吧","Seara: China World Mall și CBD; caută un sky bar","晚上","Seara","欣赏CCTV总部与金融区天际线。","Bucură-te de panorama sediului CCTV și a zgârie-norilor din districtul financiar."]]},{"date":"24 IAN · DUMINICĂ","zh":"国家博物馆与五道营胡同","ro":"Muzeul Național și hutongul Wudaoying","iz":"博物馆安排在周日，避开周一闭馆。","ir":"Muzeul este programat duminică, evitând închiderea de luni.","items":[["d6a","10:00 参观中国国家博物馆","10:00 – Vizitează Muzeul Național al Chinei","10:00","10:00","重点看B1层“古代中国”常设展；携带护照原件。","Concentrează-te pe expoziția permanentă „China Antică” de la nivelul B1. Pașaportul original este obligatoriu."],["d6b","14:30 参观雍和宫（喇嘛寺）","14:30 – Vizitează Templul Lama (Yonghegong)","14:30","14:30","可选购香灰琉璃手串作为纪念。","Poți cumpăra o brățară tradițională din sticlă cu cenușă de tămâie."],["d6c","傍晚逛五道营胡同","Spre seară: plimbare prin hutongul Wudaoying","傍晚","Spre seară","探索设计师小店、古着店与咖啡馆。","Descoperă buticuri de design, magazine vintage și cafenele."],["d6d","晚餐：大董烤鸭（金宝汇店）","Cină: DaDong Roast Duck (filiala Jinbao Place)","晚餐","Cină","品尝“酥不腻”风格北京烤鸭。","Încearcă rața Peking în stilul „crocantă, dar nu grasă”."]]},{"date":"25 IAN · LUNI","zh":"主题乐园，或奢华购物与中式SPA","ro":"Parc tematic sau shopping de lux și SPA chinezesc","iz":"周一故宫与国家博物馆闭馆，以下两种方案二选一。","ir":"Luni, Orașul Interzis și Muzeul Național sunt închise. Alege una dintre cele două variante.","options":{"A":[["d7a1","10:00 抵达北京环球影城","10:00 – Sosire la Universal Beijing Resort","10:00","10:00","建议提前购买门票，可考虑Express Pass。","Cumpără biletele în avans; ia în calcul un Express Pass."],["d7a2","体验变形金刚、哈利波特与功夫熊猫主题区","Bucură-te de Transformers, Harry Potter și zona Kung Fu Panda","全天","Toată ziua","冬季可优先安排室内项目。","Iarna, prioritizează atracțiile interioare."],["d7a3","确认护照信息与入园人脸识别要求","Verifică pașaportul și cerințele de recunoaștere facială","入园前","Înainte de intrare","按官方应用或购票平台要求完成。","Urmează instrucțiunile aplicației oficiale sau ale platformei de bilete."]],"B":[["d7b1","上午逛北京SKP与SKP-S","Dimineața: shopping la Beijing SKP și SKP-S","上午","Dimineața","欣赏SKP-S的未来感艺术装置。","Descoperă instalațiile artistice futuriste din SKP-S."],["d7b2","下午至晚上体验曲水兰亭","După-amiază și seara: Qushui Lanting","下午—晚上","După-amiază–seara","温泉、桑拿、自助餐，可安排中式按摩或SPA护理。","Băi termale, saune, bufet și, opțional, masaj tradițional sau tratament SPA."],["d7b3","提前预约SPA并确认服务项目","Rezervă SPA-ul și confirmă serviciile în avans","提前2—3天","Cu 2–3 zile înainte","确认入场时段、套餐与按摩项目。","Confirmă intervalul de acces, pachetul și tratamentul de masaj."]]}},{"date":"26 IAN · MARȚI","zh":"轻松收尾与前往机场","ro":"Final relaxat și transfer către aeroport","iz":"不安排固定景点，留出打包与去机场的缓冲时间。","ir":"Fără obiective fixe; păstrează timp pentru bagaje și transferul la aeroport.","items":[["d8a","睡到自然醒、整理行李并办理退房","Odihnește-te, fă bagajele și check-out","上午","Dimineața","确认护照、手机、充电器与订单信息。","Verifică pașaportul, telefonul, încărcătorul și rezervările."],["d8b","如时间允许，购买稻香村点心与茉莉花茶","Dacă ai timp, cumpără produse Daoxiangcun și ceai de iasomie","视航班时间","În funcție de zbor","茶叶可选吴裕泰或张一元。","Ceaiul poate fi de la Wuyutai sau Zhang Yiyuan."],["d8c","预留充足时间前往机场","Pleacă spre aeroport cu suficient timp înainte","按航班时间","În funcție de zbor","确认航站楼、交通方式与出发时间。","Verifică terminalul, transportul și ora plecării."]]}],"B":[["b1","故宫博物院","Muzeul Palatului (Orașul Interzis)","提前7天，20:00开放预约；无现场票。周一闭馆。","Cu 7 zile înainte, la ora 20:00; nu există bilete la fața locului. Închis lunea.","微信小程序“故宫博物院”或 ticket.dpm.org.cn；入场带护照原件。","Mini-programul WeChat „故宫博物院” sau ticket.dpm.org.cn; pașaportul original este obligatoriu."],["b2","天安门广场","Piața Tiananmen","提前1—7天预约，免费。","Rezervare gratuită cu 1–7 zile înainte.","微信小程序“天安门广场预约参观”；专门参观广场或看升旗需单独预约。","Mini-programul WeChat „天安门广场预约参观”; pentru vizita dedicată sau ceremonia drapelului este necesară o rezervare separată."],["b3","中国国家博物馆","Muzeul Național al Chinei","提前7天，17:00开放预约，免费；周一闭馆。","Rezervare gratuită cu 7 zile înainte, la ora 17:00; închis lunea.","微信小程序“国家博物馆”或官网；按时段预约，带护照原件。","Mini-programul WeChat „国家博物馆” sau site-ul oficial; rezervă intervalul și ia pașaportul original."],["b4","慕田峪长城","Marele Zid Mutianyu","建议提前1—7天。","Recomandat cu 1–7 zile înainte.","官方微信“慕田峪长城”、官网或Trip.com；确认门票、接驳车、缆车/滑道组合。","WeChat oficial „慕田峪长城”, site-ul oficial sau Trip.com; verifică pachetul de intrare, autobuz, telecabină/tobogan."],["b5","天坛与颐和园","Templul Cerului și Palatul de Vară","提前1—7天；周一园区开放，但内部殿阁可能关闭。","Cu 1–7 zile înainte; parcurile sunt deschise lunea, dar pavilioanele interioare pot fi închise.","微信小程序“畅游公园”；可查看联票与冬季开放情况。","Mini-programul WeChat „畅游公园”; verifică biletele combinate și programul de iarnă."],["b6","雍和宫（喇嘛寺）","Templul Lama (Yonghegong)","提前1—10天。","Cu 1–10 zile înainte.","微信小程序“雍和宫游客信众服务”或现场凭护照购票。","Mini-programul WeChat „雍和宫游客信众服务” sau cumpărare la casă cu pașaport."],["b7","北京环球影城（若选方案A）","Universal Beijing Resort (dacă alegi varianta A)","建议提前1—2周。","Recomandat cu 1–2 săptămâni înainte.","官方App/小程序或Trip.com；可加购Express Pass，按护照与人脸识别要求入园。","Aplicația/mini-programul oficial sau Trip.com; poți adăuga Express Pass. Accesul se face conform cerințelor de pașaport și recunoaștere facială."],["b8","餐厅与SPA","Restaurante și SPA","TRB Hutong、大董提前1—2周；曲水兰亭提前2—3天；四季民福在线取号。","TRB Hutong și DaDong cu 1–2 săptămâni înainte; Qushui Lanting cu 2–3 zile înainte; Siji Minfu – număr de ordine online.","预订前确认门店、日期、时段与取消政策。","Înainte de rezervare, confirmă filiala, data, ora și politica de anulare."]],"P":[["p1","护照原件","Pașaportul original","故宫、国家博物馆等预约/入场会用到。","Necesar pentru rezervări și acces la Orașul Interzis și Muzeul Național."],["p2","安装支付宝 Alipay 与微信 WeChat","Instalează Alipay și WeChat","提前绑定罗马尼亚Visa/Mastercard，出发前测试支付。","Asociază din timp un card românesc Visa/Mastercard și testează plata înainte de plecare."],["p3","确认支付与交通方式","Verifică plățile și transportul","Alipay可用DiDi叫车、地铁二维码/部分感应支付，也可用于餐厅与咖啡馆付款。","Alipay poate fi folosit pentru DiDi, cod QR la metrou și plăți în restaurante sau cafenele."],["p4","准备防风长款羽绒服与保暖内层","Pregătește o geacă lungă de puf și straturi termice","北京1月常见约-8°C至+3°C，长城、故宫与湖边风大。","La Beijing, în ianuarie, temperaturile tipice sunt între -8°C și +3°C; vântul poate fi puternic."],["p5","准备帽子、围巾与触屏手套","Ia căciulă, fular și mănuși compatibile cu ecranul tactil","户外保暖，方便拍照和使用手机。","Pentru căldură afară și folosirea telefonului."],["p6","带保湿霜与润唇膏","Ia cremă hidratantă și balsam de buze","北京冬季空气干燥；室内暖气较强，建议穿方便增减的分层衣物。","Aerul este uscat, iar încălzirea interioară poate depăși 22°C; poartă haine în straturi ușor de dat jos."],["p7","检查1月22日后是否有跨城行程","Verifică eventualele călătorii spre alte orașe după 22 ianuarie","春运约从1月22日开始；如需乘高铁或飞机去其他城市，尽早订票。","Sezonul Chunyun începe în jurul datei de 22 ianuarie; rezervă din timp trenurile de mare viteză sau zborurile spre alte orașe."]]};
+const T=DATA.T, D=DATA.D, B=DATA.B, P=DATA.P;
+const KEY="beijing-checklist-mobile-v1";
+const dates=[
+ ["1月19日 · 星期二","19 ianuarie · marți"],
+ ["1月20日 · 星期三","20 ianuarie · miercuri"],
+ ["1月21日 · 星期四","21 ianuarie · joi"],
+ ["1月22日 · 星期五","22 ianuarie · vineri"],
+ ["1月23日 · 星期六","23 ianuarie · sâmbătă"],
+ ["1月24日 · 星期日","24 ianuarie · duminică"],
+ ["1月25日 · 星期一","25 ianuarie · luni"],
+ ["1月26日 · 星期二","26 ianuarie · marți"]
+];
+let state={lang:"zh",option:"B",done:{}};
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(saved){
+  state.lang=saved.lang==="ro"?"ro":"zh";
+  state.option=saved.option==="A"?"A":"B";
+  state.done=saved.done&&typeof saved.done==="object"?saved.done:{};
+ }
+}catch(e){}
+let activePanel="trip";
+const t=()=>T[state.lang];
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));}
+ catch(e){notify(state.lang==="zh"?"浏览器未允许保存，刷新后勾选可能丢失。":"Browserul nu permite salvarea; bifele se pot pierde la reîncărcare.");}
+}
+function esc(value){
+ return String(value==null?"":value).replace(/[&<>"']/g,function(ch){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+ });
+}
+function tasksForDay(day,index){return index===6?day.options[state.option]:day.items;}
+function allTasks(){
+ let list=[];
+ D.forEach(function(day,index){list=list.concat(tasksForDay(day,index));});
+ B.forEach(function(item){list.push([item[0]]);});
+ P.forEach(function(item){list.push([item[0]]);});
+ return list;
+}
+function taskRow(id,title,detail,time){
+ const done=!!state.done[id];
+ return '<label class="task'+(done?' done':'')+'">'+
+  '<input type="checkbox" data-id="'+esc(id)+'"'+(done?' checked':'')+'>'+
+  '<span class="tasktext"><span class="tasktitle">'+esc(title)+'</span>'+
+  '<span class="taskdetail">'+(time?'<span class="time">'+esc(time)+'</span>':'')+esc(detail)+'</span></span></label>';
+}
+function renderDays(){
+ const langIndex=state.lang==="zh"?0:1;
+ document.getElementById("days").innerHTML=D.map(function(day,index){
+  const items=tasksForDay(day,index);
+  const done=items.filter(function(item){return !!state.done[item[0]];}).length;
+  const title=state.lang==="zh"?day.zh:day.ro;
+  const intro=state.lang==="zh"?day.iz:day.ir;
+  let choice="";
+  if(index===6){
+   choice='<div class="choice"><button type="button" data-option="A" class="'+(state.option==="A"?"selected":"")+'">'+esc(t().a)+'</button>'+
+    '<button type="button" data-option="B" class="'+(state.option==="B"?"selected":"")+'">'+esc(t().b)+'</button></div>'+
+    '<p class="hint">'+esc(t().choose)+'</p>';
+  }
+  return '<details class="day" '+(index===0?'open':'')+'><summary><span class="num">'+String(index+1).padStart(2,"0")+'</span>'+
+   '<span class="daymain"><span class="dayname">'+esc(title)+'</span><span class="date">'+esc(dates[index][langIndex])+'</span></span>'+
+   '<span class="daycount">'+done+'/'+items.length+'</span><span class="arrow">⌄</span></summary>'+
+   '<div class="daybody"><p class="intro">'+esc(intro)+'</p>'+choice+
+   items.map(function(item){return taskRow(item[0],item[langIndex===0?1:2],item[langIndex===0?5:6],item[langIndex===0?3:4]);}).join("")+
+   '</div></details>';
+ }).join("");
+}
+function renderBookings(){
+ const i=state.lang==="zh"?1:2, detail=state.lang==="zh"?3:4, sub=state.lang==="zh"?5:6;
+ document.getElementById("bookings").innerHTML=B.map(function(item){
+  return '<article class="itemcard">'+taskRow(item[0],item[i],item[detail],"")+
+   '<p class="sub">'+esc(item[sub])+'</p></article>';
+ }).join("");
+}
+function renderPrep(){
+ const i=state.lang==="zh"?1:2, detail=state.lang==="zh"?3:4;
+ document.getElementById("preparations").innerHTML=P.map(function(item){
+  return '<article class="itemcard">'+taskRow(item[0],item[i],item[detail],"")+'</article>';
+ }).join("");
+}
+function updateProgress(){
+ const list=allTasks();
+ const done=list.filter(function(item){return !!state.done[item[0]];}).length;
+ const percent=list.length?Math.round(done/list.length*100):0;
+ document.getElementById("count").textContent=done+" / "+list.length;
+ document.getElementById("pct").textContent=percent+"%";
+ document.getElementById("fill").style.width=percent+"%";
+}
+function updateDayCounts(){
+ document.querySelectorAll(".day").forEach(function(el,index){
+  const items=tasksForDay(D[index],index);
+  const done=items.filter(function(item){return !!state.done[item[0]];}).length;
+  const count=el.querySelector(".daycount");
+  if(count)count.textContent=done+"/"+items.length;
+ });
+}
+function setPanel(name){
+ activePanel=name;
+ document.querySelectorAll(".tab").forEach(function(button){
+  const active=button.dataset.panel===name;
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-selected",active?"true":"false");
+ });
+ document.querySelectorAll(".panel").forEach(function(panel){
+  panel.classList.toggle("active",panel.id===name);
+ });
+}
+function render(){
+ const x=t();
+ document.documentElement.lang=state.lang==="zh"?"zh-CN":"ro";
+ const labels={
+  title:"title",subtitle:"subtitle",duration:"duration",mood:"mood",
+  progresslabel:"progress",localnote:"local",tabtrip:"trip",tabbook:"book",
+  tabprep:"prep",triphead:"triphead",triphint:"triphint",
+  bookhead:"bookhead",bookhint:"bookhint",prephead:"prephead",
+  prephint:"prephint",share:"share",reset:"reset",foot:"foot"
+ };
+ Object.keys(labels).forEach(function(id){
+  const el=document.getElementById(id);
+  if(el)el.textContent=x[labels[id]];
+ });
+ document.getElementById("lang").textContent=state.lang==="zh"?"Română ↗":"中文 ↗";
+ document.getElementById("lang").setAttribute("aria-label",state.lang==="zh"?"Switch to Romanian":"切换为中文");
+ renderDays();
+ renderBookings();
+ renderPrep();
+ setPanel(activePanel);
+ updateProgress();
+}
+let toastTimer=0;
+function notify(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ window.clearTimeout(toastTimer);
+ toastTimer=window.setTimeout(function(){el.classList.remove("show");},2600);
+}
+async function shareList(){
+ const payload={title:t().sharetitle,text:t().sharetext,url:location.href};
+ if(navigator.share){
+  try{await navigator.share(payload);return;}
+  catch(error){if(error&&error.name==="AbortError")return;}
+ }
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   await navigator.clipboard.writeText(location.href);
+   notify(t().copied);
+   return;
+  }
+ }catch(error){}
+ const field=document.createElement("textarea");
+ field.value=location.href;
+ field.setAttribute("readonly","");
+ field.style.position="fixed";field.style.opacity="0";field.style.left="-9999px";
+ document.body.appendChild(field);field.select();
+ let copied=false;
+ try{copied=document.execCommand("copy");}catch(error){}
+ field.remove();
+ if(copied)notify(t().copied);
+ else window.prompt(t().copyfail,location.href);
+}
+document.getElementById("lang").addEventListener("click",function(){
+ state.lang=state.lang==="zh"?"ro":"zh";
+ save();render();
+});
+document.querySelector(".tabs").addEventListener("click",function(event){
+ const button=event.target.closest("[data-panel]");
+ if(!button)return;
+ setPanel(button.dataset.panel);
+});
+document.getElementById("days").addEventListener("click",function(event){
+ const button=event.target.closest("[data-option]");
+ if(!button)return;
+ state.option=button.dataset.option==="A"?"A":"B";
+ save();renderDays();updateProgress();
+});
+document.addEventListener("change",function(event){
+ const input=event.target.closest('input[type="checkbox"][data-id]');
+ if(!input)return;
+ state.done[input.dataset.id]=input.checked;
+ save();
+ const row=input.closest(".task");
+ if(row)row.classList.toggle("done",input.checked);
+ updateProgress();updateDayCounts();
+});
+document.getElementById("reset").addEventListener("click",function(){
+ if(!window.confirm(t().confirm))return;
+ state.done={};save();render();
+ notify(t().resetdone);
+});
+document.getElementById("share").addEventListener("click",shareList);
+render();
+</script>
+</body></html>
