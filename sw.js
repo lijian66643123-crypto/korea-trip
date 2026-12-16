@@ -1,8 +1,9 @@
-const CACHE_NAME = 'korea-trip-v5-offline';
+const CACHE_NAME = 'korea-trip-v6-offline';
 const ASSETS = [
   './',
   './index.html',
   './beijing-winter-checklist/',
+  './beijing-checklist/',
   './manifest.webmanifest',
   './icon.svg'
 ];
